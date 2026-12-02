@@ -1349,3 +1349,8 @@ input[type="range"] { accent-color: var(--red); height: 6px; }
   .contact-form > p.small { margin-bottom: 10px; }
   .contact-lines > h2 { margin-bottom: 10px; }
 }
+
+/* contact page: on phones the hero CTA pair is redundant (form already submits) */
+@media (max-width: 620px) {
+  .contact-hero .hero__ctas { display: none; }
+}
