@@ -1316,3 +1316,36 @@ input[type="range"] { accent-color: var(--red); height: 6px; }
   .buybox__actions { flex-wrap: wrap; }
   .buybox__pricelink { flex: 1 1 100%; margin-top: 6px; }
 }
+
+/* ---------- contact page: compact spacing, form first on phones ---------- */
+.contact-flow { display: grid; }
+.contact-hero { padding-block: 24px 26px; }
+.contact-hero h1 { font-size: clamp(1.9rem, 3.3vw, 2.9rem); line-height: 1.04; }
+.contact-hero .lede { max-width: 64ch; }
+
+.contact-main__inner {
+  display: grid;
+  grid-template-columns: 1.14fr .86fr;
+  gap: 48px;
+  align-items: start;
+  padding-block: 28px 52px;
+}
+.contact-form > h2,
+.contact-lines > h2 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); margin-bottom: 8px; }
+.contact-lines > h2 { margin-bottom: 14px; }
+.contact-lines .aside-card { margin-bottom: 14px; }
+.contact-extra { padding-block: 56px !important; }
+
+@media (max-width: 900px) {
+  .contact-main,
+  .contact-main__inner { display: contents; }
+  .contact-flow { grid-template-columns: minmax(0, 1fr); }
+  .contact-form { order: 1; padding: 18px var(--pad) 0; }
+  .contact-hero { order: 2; padding-block: 28px 24px; }
+  .contact-lines { order: 3; padding: 22px var(--pad) 0; }
+  .contact-extra { order: 4; }
+  .contact-hero h1 { font-size: 1.9rem; }
+  .contact-form > h2 { margin-bottom: 6px; }
+  .contact-form > p.small { margin-bottom: 10px; }
+  .contact-lines > h2 { margin-bottom: 10px; }
+}

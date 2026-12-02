@@ -85,93 +85,90 @@ export function contactPage() {
   ];
 
   const body = `
-<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Contact' }])}</div>
-
-<section class="phero">
+<div class="contact-flow">
+<section class="phero contact-hero">
   <div class="wrap">
     <span class="eyebrow">Contact</span>
     <h1>Tell us what you need.<br />Quote in one working day.</h1>
-    <p class="lede" style="margin-top:16px">Send artwork, quantity and a deadline and you get a priced quote with a digital proof — no account, no card, no obligation. WhatsApp is fastest; email is fine too.</p>
-    <div class="hero__ctas btn-row" style="margin-top:24px">
+    <p class="lede" style="margin-top:14px">Send artwork, quantity and a deadline and you get a priced quote with a digital proof — no account, no card, no obligation. WhatsApp is fastest; email is fine too.</p>
+    <div class="hero__ctas btn-row" style="margin-top:18px">
       <a class="btn btn--red" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} <span class="only-desktop">WhatsApp ${esc(site.phoneDisplay)}</span><span class="only-mobile">WhatsApp</span></a>
       <a class="btn btn--ghost" href="${mailLink('Custom cap inquiry')}">${ICON.mail} <span class="only-desktop">${esc(site.email)}</span><span class="only-mobile">E-Mail</span></a>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="grid g2" style="gap:56px;align-items:start">
-      <div>
-        <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:8px">Build your inquiry</h2>
-        <p class="small muted">Fill this in and the button below opens WhatsApp or your email client with the whole brief written out. Nothing is stored on a server.</p>
-        <form class="form-grid" data-quote-form novalidate>
-          <label class="field">
-            <span>Your name</span>
-            <input type="text" name="name" autocomplete="name" required placeholder="Jordan Lee" />
-          </label>
-          <label class="field">
-            <span>Company</span>
-            <input type="text" name="company" autocomplete="organization" placeholder="Northline Apparel" />
-          </label>
-          <label class="field">
-            <span>Email</span>
-            <input type="email" name="email" autocomplete="email" required placeholder="you@company.com" />
-          </label>
-          <label class="field">
-            <span>Country / postcode</span>
-            <input type="text" name="location" autocomplete="postal-code" placeholder="Los Angeles, CA 90015" />
-          </label>
-          <label class="field">
-            <span>What do you need?</span>
-            <select name="topic">
-              ${options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('')}
-            </select>
-          </label>
-          <label class="field">
-            <span>Quantity (pcs)</span>
-            <input type="number" name="qty" min="10" step="10" value="50" inputmode="numeric" />
-          </label>
-          <label class="field" style="grid-column:1/-1">
-            <span>Style, colour, decoration, deadline</span>
-            <textarea name="details" rows="4" placeholder="Classic 6-panel in navy, 3D puff front logo, 50 pcs, needed by 15 March. Vector logo attached."></textarea>
-          </label>
-          <div class="btn-row" style="grid-column:1/-1;display:flex;gap:10px">
-            <button class="btn btn--red" type="submit" data-quote-wa>${ICON.wa} <span class="only-desktop">Send on WhatsApp</span><span class="only-mobile">WhatsApp</span></button>
-            <button class="btn btn--ghost" type="button" data-quote-mail>${ICON.mail} <span class="only-desktop">Send by email</span><span class="only-mobile">E-Mail</span></button>
-          </div>
-          <p class="form-note" style="grid-column:1/-1">No payment, no account. We reply within 12 working hours with a price, a proof time and a freight estimate.</p>
-        </form>
-      </div>
-      <div>
-        <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:16px">Direct lines</h2>
-        <div class="aside-card">
-          <h3>WhatsApp / telephone</h3>
-          <p class="mb-0"><a href="tel:${site.phoneE164}">${esc(site.phoneDisplay)}</a></p>
-          <p class="small muted mb-0">${esc(site.hours)}</p>
+<div class="contact-main">
+  <div class="wrap contact-main__inner">
+    <div class="contact-form">
+      <h2>Build your inquiry</h2>
+      <p class="small muted">Fill this in and the button below opens WhatsApp or your email client with the whole brief written out. Nothing is stored on a server.</p>
+      <form class="form-grid" data-quote-form novalidate>
+        <label class="field">
+          <span>Your name</span>
+          <input type="text" name="name" autocomplete="name" required placeholder="Jordan Lee" />
+        </label>
+        <label class="field">
+          <span>Company</span>
+          <input type="text" name="company" autocomplete="organization" placeholder="Northline Apparel" />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="you@company.com" />
+        </label>
+        <label class="field">
+          <span>Country / postcode</span>
+          <input type="text" name="location" autocomplete="postal-code" placeholder="Los Angeles, CA 90015" />
+        </label>
+        <label class="field">
+          <span>What do you need?</span>
+          <select name="topic">
+            ${options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('')}
+          </select>
+        </label>
+        <label class="field">
+          <span>Quantity (pcs)</span>
+          <input type="number" name="qty" min="10" step="10" value="50" inputmode="numeric" />
+        </label>
+        <label class="field" style="grid-column:1/-1">
+          <span>Style, colour, decoration, deadline</span>
+          <textarea name="details" rows="4" placeholder="Classic 6-panel in navy, 3D puff front logo, 50 pcs, needed by 15 March. Vector logo attached."></textarea>
+        </label>
+        <div class="btn-row" style="grid-column:1/-1;display:flex;gap:10px">
+          <button class="btn btn--red" type="submit" data-quote-wa>${ICON.wa} <span class="only-desktop">Send on WhatsApp</span><span class="only-mobile">WhatsApp</span></button>
+          <button class="btn btn--ghost" type="button" data-quote-mail>${ICON.mail} <span class="only-desktop">Send by email</span><span class="only-mobile">E-Mail</span></button>
         </div>
-        <div class="aside-card">
-          <h3>Email</h3>
-          <p class="mb-0"><a href="mailto:${site.email}">${esc(site.email)}</a></p>
-          <p class="small muted mb-0">${esc(site.replyTime)}</p>
-        </div>
-        <div class="aside-card">
-          <h3>Who you will talk to</h3>
-          <ul>
-            ${site.people.map((p) => `<li><strong>${esc(p.name)}</strong> — ${esc(p.role)}</li>`).join('')}
-          </ul>
-        </div>
-        <div class="aside-card">
-          <h3>Factory</h3>
-          <p class="small mb-0">${esc(site.address.full)}</p>
-          <p class="small muted mb-0">Visits by appointment — Heze is about 2 hours by high-speed rail from Jinan.</p>
-        </div>
-      </div>
+        <p class="form-note" style="grid-column:1/-1">No payment, no account. We reply within 12 working hours with a price, a proof time and a freight estimate.</p>
+      </form>
     </div>
+    <aside class="contact-lines">
+      <h2>Direct lines</h2>
+      <div class="aside-card">
+        <h3>WhatsApp / telephone</h3>
+        <p class="mb-0"><a href="tel:${site.phoneE164}">${esc(site.phoneDisplay)}</a></p>
+        <p class="small muted mb-0">${esc(site.hours)}</p>
+      </div>
+      <div class="aside-card">
+        <h3>Email</h3>
+        <p class="mb-0"><a href="mailto:${site.email}">${esc(site.email)}</a></p>
+        <p class="small muted mb-0">${esc(site.replyTime)}</p>
+      </div>
+      <div class="aside-card">
+        <h3>Who you will talk to</h3>
+        <ul>
+          ${site.people.map((p) => `<li><strong>${esc(p.name)}</strong> — ${esc(p.role)}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="aside-card">
+        <h3>Factory</h3>
+        <p class="small mb-0">${esc(site.address.full)}</p>
+        <p class="small muted mb-0">Visits by appointment — Heze is about 2 hours by high-speed rail from Jinan.</p>
+      </div>
+    </aside>
   </div>
-</section>
+</div>
 
-<section class="section section--paper2">
+<section class="section section--paper2 contact-extra">
   <div class="wrap">
     ${sectionHead({ eyebrow: 'Before you write', title: 'Five things that get you a firm quote faster.' })}
     <div class="grid g3" style="gap:24px">
@@ -192,6 +189,7 @@ export function contactPage() {
     </div>
   </div>
 </section>
+</div>
 
 ${ctaBand({ title: 'Prefer to just talk?', text: 'WhatsApp is answered by Kang Tao, our foreign trade manager, between 09:00 and 21:00 China time, seven days a week.' })}
 `;
