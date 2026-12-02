@@ -130,10 +130,14 @@ try {
   const docHeight = full ? Math.min(Math.ceil(content.height), 12000) : height;
 
   const clipY = parseInt(clipYArg, 10) || 0;
+  if (clipY > 0) {
+    await send('Runtime.evaluate', { expression: `window.scrollTo(0, ${clipY});`, awaitPromise: true });
+    await sleep(400);
+  }
   const shot = await send('Page.captureScreenshot', {
     format: 'png',
-    captureBeyondViewport: full,
-    clip: { x: 0, y: clipY, width, height: docHeight, scale: 1 },
+    captureBeyondViewport: clipY > 0 ? false : full,
+    ...(clipY > 0 ? {} : { clip: { x: 0, y: 0, width, height: docHeight, scale: 1 } }),
   });
 
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });

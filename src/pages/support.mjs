@@ -13,7 +13,7 @@ export function faqPage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'FAQ' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'FAQ' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -85,7 +85,7 @@ export function contactPage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Contact' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Contact' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -212,7 +212,7 @@ ${ctaBand({ title: 'Prefer to just talk?', text: 'WhatsApp is answered by Kang T
 
 export function cartPage() {
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Quote List' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Quote List' }])}</div>
 
 <section class="section--tight" style="padding-top:10px">
   <div class="wrap">
@@ -242,12 +242,13 @@ export function cartPage() {
         <label for="need-by">Needed by (optional)</label>
         <input id="need-by" type="text" placeholder="15 March" />
       </div>
-      <div class="summary__actions btn-row" style="margin-top:18px">
-        <a class="btn btn--red btn--block" data-cart-wa href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} <span class="only-desktop">Send on WhatsApp</span><span class="only-mobile">WhatsApp</span></a>
-        <a class="btn btn--ghost btn--block" data-cart-mail href="${mailLink('Custom cap inquiry')}">${ICON.mail} <span class="only-desktop">Send by email</span><span class="only-mobile">E-Mail</span></a>
-        <button class="btn btn--outline btn--block" type="button" data-cart-copy>Copy the summary</button>
+      <div class="summary__actions summary__actions--quad" style="margin-top:18px">
+        <a class="btn btn--red" data-cart-wa href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a>
+        <a class="btn btn--ghost" data-cart-mail href="${mailLink('Custom cap inquiry')}">${ICON.mail} E-Mail</a>
+        <button class="btn btn--outline" type="button" data-cart-copy>${ICON.copy} Copy</button>
+        <a class="btn btn--ghost" href="/shop/">${ICON.plus} Add More</a>
       </div>
-      <p class="small muted mt-2 mb-0">The message includes style, colour, size, quantity and an indicative total. We confirm the real price against your artwork.</p>
+      <p class="small muted mt-2 mb-0"><strong>Copy</strong> puts the whole list on your clipboard and opens the quote form with it prefilled.</p>
     </aside>
   </div>
 </section>
@@ -347,7 +348,7 @@ const POLICY_SECTIONS = [
 
 export function policiesPage() {
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Policies' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Policies' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -382,7 +383,7 @@ ${ctaBand({ title: 'Clear on the terms?', text: 'Send artwork and quantity when 
 
 export function privacyPage() {
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Privacy' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Privacy' }])}</div>
 <section class="section">
   <div class="wrap narrow-copy prose">
     <h1>Privacy notice</h1>
@@ -412,7 +413,7 @@ export function privacyPage() {
 
 export function termsPage() {
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Terms' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Terms' }])}</div>
 <section class="section">
   <div class="wrap narrow-copy prose">
     <h1>Terms of use</h1>

@@ -24,7 +24,7 @@ export function pricingPage() {
   const exampleFreight = ddpEstimate(exampleQty);
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Pricing & MOQ' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Pricing & MOQ' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -170,7 +170,7 @@ export function samplingPage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Sampling' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Sampling' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -280,7 +280,7 @@ export function shippingPage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Shipping & DDP' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Shipping & DDP' }])}</div>
 
 <section class="phero">
   <div class="wrap">

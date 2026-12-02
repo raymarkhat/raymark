@@ -27,6 +27,11 @@ export function homePage() {
         <a class="btn btn--red" href="/custom-hat/">See the custom program ${ICON.arrow}</a>
         <a class="btn btn--ghost" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} WhatsApp ${esc(site.phoneDisplay)}</a>
       </div>
+      <form class="search-bar" action="./shop/" method="get" role="search">
+        ${ICON.search}
+        <input type="search" name="q" placeholder="Search caps: trucker, bucket…" aria-label="Search hat styles" />
+        <button class="btn btn--red btn--sm" type="submit">Search</button>
+      </form>
       <div class="hero__stats">
         <div class="hero__stat"><b>10 pcs</b><span>Minimum per style</span></div>
         <div class="hero__stat"><b>2–4 days</b><span>Physical sample</span></div>

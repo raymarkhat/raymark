@@ -17,13 +17,18 @@ export function shopPage() {
   }))];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Shop' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Shop' }])}</div>
 
 <section class="section--tight" style="padding-top:14px">
   <div class="wrap">
     <span class="eyebrow">Catalogue</span>
     <h1 style="margin:12px 0 14px">All custom hat styles.</h1>
     <p class="lede">${all.length} builds across seven categories, all made in the same workshop from 10 pcs per style. Filter by category or search by name — then open a style to set colour, size and quantity.</p>
+    <form class="search-bar" role="search" data-shop-search-form>
+      ${ICON.search}
+      <input type="search" name="q" placeholder="Search caps: trucker, bucket…" aria-label="Search hat styles" data-shop-search autocomplete="off" />
+      <button class="btn btn--red btn--sm" type="submit">Search</button>
+    </form>
   </div>
 </section>
 
@@ -37,10 +42,6 @@ export function shopPage() {
         .join('')}
     </div>
     <div class="shop-bar">
-      <label class="shop-search">
-        <span class="sr-only">Search styles</span>
-        <input type="search" placeholder="Search: trucker, kids, mesh…" data-shop-search autocomplete="off" />
-      </label>
       <span class="shop-count" data-shop-count>${all.length} styles</span>
     </div>
   </div>
@@ -120,7 +121,7 @@ export function sizeGuidePage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Size guide' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Size guide' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -230,7 +231,7 @@ export function colorGuidePage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Colour range' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Colour range' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -312,7 +313,7 @@ ${ctaBand({ title: 'Send the Pantone code.', text: 'We will tell you whether it 
 /* ---------------------------------------------------------------- guides */
 export function guidesHubPage() {
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Guides' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Guides' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -375,7 +376,7 @@ export function guidePage(g) {
   const related = (g.related || []).map((r) => guideBySlug[r]).filter(Boolean);
 
   const body = `
-<div class="wrap" style="padding-top:22px">
+<div class="wrap crumb-wrap">
   ${crumbs([{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: g.title }])}
 </div>
 

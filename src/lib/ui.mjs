@@ -37,6 +37,9 @@ export const ICON = {
   check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg>`,
   pin: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.4 7-12A7 7 0 0 0 5 10c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>`,
   cap: `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10.5 29.5V25a13.5 13.5 0 0 1 27 0v4.5" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M4.5 29.6h39c0 5.2-8.6 8.4-19.5 8.4S4.5 34.8 4.5 29.6Z" fill="currentColor" opacity=".32"/><path d="M7 29.6h34" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="11" r="2.6" fill="currentColor"/></svg>`,
+  copy: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+  search: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>`,
 };
 
 /* ------------------------------------------------------------------ chrome */

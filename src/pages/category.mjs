@@ -11,7 +11,7 @@ export function categoryPage(c) {
   const heroCaps = kids.slice(0, 3);
 
   const body = `
-<div class="wrap" style="padding-top:22px">
+<div class="wrap crumb-wrap">
   ${crumbs([{ label: 'Home', href: '/' }, { label: c.name }])}
 </div>
 

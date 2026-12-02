@@ -137,6 +137,27 @@ try {
   const total2 = await evalJs(`document.querySelector('[data-cart-summary-body]').textContent.replace(/\\s+/g,' ')`);
   check('quantity edit re-prices the line', total2.includes('$1,092.50'), total2.slice(0, 140));
 
+  // --- 3b. four action buttons, 2 x 2, Copy opens the form ------------------
+  const quad = await evalJs(`(() => {
+    const el = document.querySelector('.summary__actions--quad');
+    if (!el) return JSON.stringify({ ok: false });
+    const btns = [...el.querySelectorAll('.btn')].map(b => b.textContent.trim());
+    const cols = getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length;
+    return JSON.stringify({ ok: true, cols, btns, hrefs: [...el.querySelectorAll('a')].map(a => a.getAttribute('href')) });
+  })()`);
+  const q = JSON.parse(quad);
+  check('quote list shows 4 actions in 2 columns', q.ok && q.cols === 2 && q.btns.length === 4, quad);
+  check('action labels are WhatsApp / E-Mail / Copy / Add More', (q.btns || []).join('|') === 'WhatsApp|E-Mail|Copy|Add More', (q.btns || []).join('|'));
+
+  await evalJs(`document.querySelector('[data-cart-copy]').click()`);
+  await sleep(1600);
+  const afterCopy = await evalJs(`JSON.stringify({ path: location.pathname, text: (document.querySelector('[data-quote-form] textarea[name=details]') || {}).value || '' })`);
+  const ac = JSON.parse(afterCopy);
+  check('Copy opens the quote form', /\/contact\/$/.test(ac.path), ac.path);
+  check('quote form arrives prefilled', ac.text.includes('Raymark') && ac.text.includes('Qty'), ac.text.slice(0, 80));
+
+  await goto('/inquiry-cart/');
+
   // --- 4. shop filter -----------------------------------------------------
   await goto('/shop/');
   await evalJs(`document.querySelector('[data-filter="custom-hat"]').click()`);

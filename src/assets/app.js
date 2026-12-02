@@ -179,6 +179,14 @@
         q = search.value.trim().toLowerCase();
         apply();
       });
+      var searchForm = search.closest('form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          q = search.value.trim().toLowerCase();
+          apply();
+        });
+      }
     }
     apply();
   }
@@ -380,6 +388,23 @@
       e.preventDefault();
       window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(message()), '_blank', 'noopener');
     });
+
+    // arriving from the quote list "Copy" button: prefill the brief
+    try {
+      var pending = sessionStorage.getItem('raymark-quote-prefill');
+      if (pending) {
+        sessionStorage.removeItem('raymark-quote-prefill');
+        var details = form.elements.details;
+        if (details && !details.value) {
+          details.value = pending;
+          details.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        var nameField = form.elements.name;
+        if (nameField && !nameField.value) nameField.focus({ preventScroll: true });
+      }
+    } catch (e) {
+      /* storage blocked */
+    }
   }
 
   /* ------------------------------------------------------------------- cart */
@@ -518,17 +543,26 @@
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
         var text = copyBtn.getAttribute('data-copy-text') || '';
-        var done = function () {
-          toast('Summary copied — paste it wherever you like');
-          copyBtn.textContent = 'Copied';
+        var go = function (ok) {
+          try {
+            sessionStorage.setItem('raymark-quote-prefill', text);
+          } catch (e) {
+            /* storage may be blocked; the form still opens */
+          }
+          toast(ok ? 'Copied — opening the quote form…' : 'Opening the quote form…');
           setTimeout(function () {
-            copyBtn.textContent = 'Copy the summary';
-          }, 2000);
+            window.location.href = BASE + 'contact/';
+          }, 700);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () {
-            fallback(text);
-          });
+          navigator.clipboard.writeText(text).then(
+            function () {
+              go(true);
+            },
+            function () {
+              fallback(text);
+            }
+          );
         } else {
           fallback(text);
         }
@@ -540,13 +574,14 @@
           ta.style.left = '-9999px';
           document.body.appendChild(ta);
           ta.select();
+          var ok = false;
           try {
-            document.execCommand('copy');
-            done();
+            ok = document.execCommand('copy');
           } catch (e) {
-            toast('Copy failed — select the summary manually');
+            ok = false;
           }
           document.body.removeChild(ta);
+          go(ok);
         }
       });
     }

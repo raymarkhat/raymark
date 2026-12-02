@@ -15,7 +15,7 @@ export function aboutPage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'About the factory' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'About the factory' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -155,7 +155,7 @@ export function qualityPage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Quality & compliance' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Quality & compliance' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -276,7 +276,7 @@ export function caseStudyPage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Case study' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'Case study' }])}</div>
 
 <section class="phero">
   <div class="wrap">
@@ -402,7 +402,7 @@ export function processPage() {
   ];
 
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'How ordering works' }])}</div>
+<div class="wrap crumb-wrap">${crumbs([{ label: 'Home', href: '/' }, { label: 'How ordering works' }])}</div>
 
 <section class="phero">
   <div class="wrap">

@@ -26,7 +26,7 @@ export function productPage(p) {
   const color = p.art?.crown || '#1b2a44';
 
   const body = `
-<div class="wrap" style="padding-top:22px">
+<div class="wrap crumb-wrap">
   ${crumbs([
     { label: 'Home', href: '/' },
     { label: parent.name, href: `/${parent.id}/` },
