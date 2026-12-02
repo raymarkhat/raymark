@@ -6,11 +6,11 @@ import {
 import { organizationSchema, websiteSchema, faqSchema } from '../lib/seo.mjs';
 import { CATEGORIES, PRODUCTS, GUIDES, PROCESS_STEPS, MASTER_FAQ, childrenOf } from '../data/index.mjs';
 
-const HERO = ['classic-baseball-cap', 'dad-hats', 'trucker-caps'];
+const HERO = ['classic-baseball-cap', 'dad-hats', 'trucker-hats'];
 
 export function homePage() {
   const heroCaps = HERO.map((s) => PRODUCTS.find((p) => p.slug === s));
-  const featured = ['custom-baseball-caps', 'trucker-caps', 'cotton-bucket-hats', 'kids-baseball-caps']
+  const featured = ['classic-baseball-cap', 'trucker-hats', 'cotton-bucket-hats', 'nfl-baseball-caps']
     .map((s) => PRODUCTS.find((p) => p.slug === s))
     .filter(Boolean);
   const tierExample = tiersFor(4.6);
@@ -24,7 +24,7 @@ export function homePage() {
       <h1><span class="line">Custom caps,</span><span class="line">from <span class="hl">10 pcs</span>.</span></h1>
       <p class="hero__sub">Baseball caps, dad hats, truckers, bucket hats and kids hats with your logo — cut, embroidered and sewn in our own 420 m² workshop. Physical sample in 2–4 days, bulk in 12–18 days, DDP to your door.</p>
       <div class="hero__ctas">
-        <a class="btn btn--red" href="/custom-hat/">See the custom program ${ICON.arrow}</a>
+        <a class="btn btn--red" href="/shop/">See all caps ${ICON.arrow}</a>
         <a class="btn btn--ghost" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} WhatsApp ${esc(site.phoneDisplay)}</a>
       </div>
       <form class="search-bar" action="./shop/" method="get" role="search">
@@ -62,7 +62,7 @@ ${trustStrip()}
         <span class="eyebrow">The direct answer</span>
         <h2 style="margin:12px 0 18px">What Raymark actually does.</h2>
         <div class="tldr">
-          <p>Heze Raymark International Trade Co., Ltd is a custom hat manufacturer in Heze, Shandong, China, founded in ${site.founded}. We make custom baseball caps, dad hats, trucker caps, bucket hats, golf caps, kids hats, berets and cowboy hats from <strong>10 pcs per style</strong>, with a physical sample in <strong>2–4 days</strong> and bulk production in <strong>12–18 days</strong>. Best-selling entry price is <strong>$4.60 per piece at 50 pcs</strong> for a classic 6-panel with one front embroidery.</p>
+          <p>Heze Raymark International Trade Co., Ltd is a custom hat manufacturer in Heze, Shandong, China, founded in ${site.founded}. We make custom baseball caps, dad hats, snapback hats, trucker hats, bucket hats, golf caps, kids hats and branded fan caps from <strong>10 pcs per style</strong>, with a physical sample in <strong>2–4 days</strong> and bulk production in <strong>12–18 days</strong>. Best-selling entry price is <strong>$4.60 per piece at 50 pcs</strong> for a classic 6-panel with one front embroidery.</p>
         </div>
         <p class="muted" style="margin-top:16px">All 18 staff, four Tajima TMCR-V12 embroidery machines and 12 sewing machines sit in one workshop, so a mixed order of caps, buckets and kids hats does not get split between suppliers.</p>
         <a class="link-arrow" href="/about/" style="margin-top:6px">Inside the workshop ${ICON.arrow}</a>
@@ -93,7 +93,7 @@ ${trustStrip()}
   <div class="wrap">
     ${sectionHead({
       eyebrow: 'The catalogue',
-      title: 'Seven categories,<br />one workshop.',
+      title: 'Five categories,<br />one workshop.',
       text: 'Pick a category, choose a build, set the colour and the size. Everything is made on the same floor, so one order can mix categories and ship in one carton.',
       link: '/shop/',
       linkLabel: 'All styles',
@@ -264,7 +264,7 @@ ${ctaBand({})}
 
   return page({
     url: '/',
-    title: 'Custom Hat Factory: 10 Pcs Min, 2–4 Day Samples',
+    title: 'Custom Cap Factory: 10 Pcs Min, 2–4 Day Samples',
     description:
       'Custom baseball caps and hats from 10 pcs per style. Own workshop in Heze, Shandong since 2014: 2–4 day samples, 12–18 day bulk, DDP to the US, UPF 50+ fabrics, transparent tier pricing.',
     active: 'Home',

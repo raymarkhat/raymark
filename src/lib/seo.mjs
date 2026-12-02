@@ -14,7 +14,7 @@ export function organizationSchema() {
     logo: abs('/assets/img/icon-512.png'),
     image: abs(site.ogDefault),
     description:
-      'Custom hat manufacturer in Heze, Shandong, China, founded in 2014. Custom baseball caps, dad hats, trucker caps, bucket hats, kids hats, berets and cowboy hats from 10 pcs per style, with 2–4 day sampling, 12–18 day bulk production and DDP shipping to the US and Europe.',
+      'Custom hat manufacturer in Heze, Shandong, China, founded in 2014. Custom baseball caps, dad hats, snapback hats, trucker hats, bucket hats, golf caps and kids hats from 10 pcs per style, with 2–4 day sampling, 12–18 day bulk production and DDP shipping to the US and Europe.',
     foundingDate: String(site.founded),
     founder: { '@type': 'Person', name: site.people[0].name },
     employee: site.people.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role })),

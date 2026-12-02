@@ -5,7 +5,7 @@ import {
 import { breadcrumbSchema, faqSchema, serviceSchema, howToSchema } from '../lib/seo.mjs';
 import { PRODUCTS, PAGES } from '../data/index.mjs';
 
-const STYLE_ROWS = PRODUCTS.filter((p) => p.parent !== 'custom-hat' && p.parent !== 'club-team-event-styles');
+const STYLE_ROWS = PRODUCTS;
 
 export function pricingPage() {
   const faqs = [

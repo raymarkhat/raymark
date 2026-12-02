@@ -91,9 +91,9 @@ const statics = [
     file: 'shop.png',
     kicker: 'Catalogue',
     title: '28 hat builds, one floor',
-    line: 'Baseball caps, dad hats, truckers, bucket hats, golf caps, kids hats, berets and custom shapes.',
+    line: 'Baseball caps, dad hats, snapbacks, truckers, bucket hats, golf caps, kids hats and fan caps.',
     price: '$3.59',
-    img: 'trucker-caps',
+    img: 'trucker-hats',
   },
   {
     file: 'pricing.png',
@@ -109,7 +109,7 @@ const statics = [
     title: 'Your logo, our floor',
     line: 'Embroidery, 3D puff, chenille, woven, leather and print — all in one workshop.',
     price: '$4.60',
-    img: 'custom-baseball-caps',
+    img: 'nfl-baseball-caps',
   },
   {
     file: 'factory.png',

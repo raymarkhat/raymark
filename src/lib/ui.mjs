@@ -266,7 +266,7 @@ export function productCard(p, { eager = false, showDesc = true } = {}) {
   const t = tiersFor(p.base)[0];
   return `<a class="pcard" href="${p.path}">
   <div class="pcard__media">
-    <span class="pcard__badge${p.parent === 'custom-hat' ? ' pcard__badge--red' : ''}">${esc(p.eyebrow)}</span>
+    <span class="pcard__badge${p.parent === 'branded-fan-caps' ? ' pcard__badge--red' : ''}">${esc(p.eyebrow)}</span>
     <img src="${capImg(p.slug)}" width="900" height="760" alt="${esc(p.name)} — custom cap from Raymark" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />
   </div>
   <div class="pcard__body">

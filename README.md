@@ -9,7 +9,7 @@ brands and clubs in the US and Europe.
   one vanilla JS file. No framework, no tracker, no cookie banner, no backend.
 - **Conversion:** inquiry list (quote list) → WhatsApp `+86 159 5435 8307` or
   `info@raymarkhat.com`. No online payment anywhere.
-- **Build output:** `dist/` — 58 pages, 181 vector cap illustrations, 33 Open Graph cards,
+- **Build output:** `dist/` — 43 pages, 101 vector cap illustrations, 20 Open Graph cards,
   `robots.txt`, `sitemap.xml`, `llms.txt`.
 
 ---
@@ -63,16 +63,15 @@ raymarkhat/
 
 ---
 
-## 3. Page map (56 indexable URLs)
+## 3. Page map (41 indexable URLs)
 
 | Section | URLs |
 | --- | --- |
 | Home | `/` |
 | Catalogue | `/shop/` |
-| Category hubs | `/baseball-caps/`, `/sports-outdoor-caps/`, `/bucket-hats/`, `/fashion-hats/`, `/kids-hats/`, `/custom-hat/`, `/club-team-event-styles/` |
-| Styles (17) | `/baseball-caps/{classic-baseball-cap, dad-hats, fitted-caps, snapback-caps, trucker-caps}/`, `/sports-outdoor-caps/{golf-caps, golf-visors, tennis-running-caps}/`, `/bucket-hats/{cotton-bucket-hats, nylon-waterproof-bucket-hats, mesh-bucket-hats, wide-brim-bucket-hats}/`, `/fashion-hats/{berets, cowboy-hats}/`, `/kids-hats/{kids-baseball-caps, kids-bucket-hats, baby-sun-hats}/` |
-| Custom program (7) | `/custom-hat/{custom-baseball-caps, custom-dad-hats, custom-trucker-mesh-caps, custom-bucket-hats, custom-golf-caps, custom-kids-hats, custom-other-hats}/` |
-| Club / team / event (4) | `/club-team-event-styles/{club-caps, event-tournament-caps, collegiate-school-caps, corporate-promo-caps}/` |
+| Category hubs | `/custom-baseball-caps/`, `/custom-bucket-hats/`, `/custom-golf-caps/`, `/custom-kids-hats/`, `/branded-fan-caps/` |
+| Styles (11) | `/custom-baseball-caps/{classic-baseball-cap, dad-hats, snapback-hats, trucker-hats}/`, `/custom-bucket-hats/{cotton-bucket-hats, mesh-bucket-hats}/`, `/custom-golf-caps/{golf-caps, golf-visors}/`, `/custom-kids-hats/{kids-baseball-caps, kids-bucket-hats, baby-sun-hats}/` |
+| Branded fan caps (4) | `/branded-fan-caps/{nfl-baseball-caps, nba-baseball-caps, mlb-baseball-caps, nhl-baseball-caps}/` |
 | Commercial | `/pricing/`, `/sampling/`, `/shipping-and-lead-times/`, `/how-ordering-works/`, `/quality-and-compliance/` |
 | Trust | `/about/`, `/case-study/`, `/faq/`, `/contact/` |
 | Reference | `/size-guide/`, `/color-guide/`, `/guides/` + 4 guides |
@@ -121,7 +120,7 @@ After editing: `node build.mjs && node tools/audit.mjs`.
 
 **Site-wide**
 
-- `sitemap.xml` (56 URLs, lastmod, priority), `robots.txt` that explicitly allows GPTBot,
+- `sitemap.xml` (41 URLs, lastmod, priority), `robots.txt` that explicitly allows GPTBot,
   OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot,
   Google-Extended, Bingbot and CCBot.
 - `llms.txt`: a plain-text company brief with the price table, the MOQ maths, the DDP

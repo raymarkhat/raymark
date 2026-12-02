@@ -1,16 +1,16 @@
 import { CATEGORIES } from './categories.mjs';
 import { STYLES } from './styles.mjs';
-import { CUSTOM } from './custom.mjs';
+import { BRANDED } from './custom.mjs';
 import { GUIDES, guideBySlug } from './guides.mjs';
 import { COLORS, SIZE_SETS, sizesFor } from './colors.mjs';
 
-export { CATEGORIES, STYLES, CUSTOM, GUIDES, guideBySlug, COLORS, SIZE_SETS, sizesFor };
+export { CATEGORIES, STYLES, BRANDED, GUIDES, guideBySlug, COLORS, SIZE_SETS, sizesFor };
 export { site, money, tiersFor, unitPrice, ddpEstimate, waLink, mailLink } from '../site.config.mjs';
 
 // ---------------------------------------------------------------------------
 // Products
 // ---------------------------------------------------------------------------
-export const PRODUCTS = [...STYLES, ...CUSTOM].map((p) => {
+export const PRODUCTS = [...STYLES, ...BRANDED].map((p) => {
   const parent = CATEGORIES.find((c) => c.id === p.parent);
   if (!parent) throw new Error(`Unknown parent category "${p.parent}" for product "${p.slug}"`);
   return {
@@ -39,7 +39,7 @@ export const SHOP_ITEMS = PRODUCTS.map((p) => ({
   base: p.base,
   tagline: p.tagline,
   sizeKey: p.sizeKey,
-  kind: p.parent === 'custom-hat' ? 'custom' : p.parent === 'club-team-event-styles' ? 'club' : 'stock',
+  kind: p.parent === 'branded-fan-caps' ? 'branded' : 'stock',
   searchText: [p.name, p.short, p.parentName, p.bestFor, ...(p.decoration || [])].join(' ').toLowerCase(),
 }));
 
@@ -49,7 +49,6 @@ export const SHOP_ITEMS = PRODUCTS.map((p) => ({
 export const PAGES = {
   home: '/',
   shop: '/shop/',
-  custom: '/custom-hat/',
   pricing: '/pricing/',
   sampling: '/sampling/',
   shipping: '/shipping-and-lead-times/',
@@ -138,7 +137,7 @@ export const MASTER_FAQ = [
   },
   {
     q: 'How much does a custom cap cost?',
-    a: 'A classic 6-panel with one front embroidery is USD 4.60 per piece at 50 pcs, USD 4.37 at 100 and USD 3.59 at 1,000. Dad hats start at USD 4.40, truckers at USD 4.80, fitted caps at USD 5.20 and bucket hats at USD 4.50. All figures exclude freight.',
+    a: 'A Classic Baseball Cap with one front embroidery is USD 4.60 per piece at 50 pcs, USD 4.37 at 100 and USD 3.59 at 1,000. Dad hats start at USD 4.40, snapbacks at USD 5.60, truckers at USD 4.80, bucket hats at USD 4.50, golf caps at USD 5.10, kids caps at USD 3.90 and baby sun hats at USD 3.60. All figures exclude freight.',
   },
   {
     q: 'How fast can I get a sample?',
@@ -178,7 +177,7 @@ export const MASTER_FAQ = [
   },
   {
     q: 'Can you produce licensed team or league caps?',
-    a: 'No. We do not reproduce professional league, team or brand trademarks. Club, school and event programs are produced only from artwork you own or are licensed to use, confirmed in writing before production.',
+    a: 'We produce fan caps for buyers who hold a licence or written authorisation for the marks, confirmed before sampling. We are not affiliated with, endorsed by or licensed by the NFL, NBA, MLB, NHL or any team, and we do not sell official merchandise ourselves.',
   },
   {
     q: 'Where is the factory?',
@@ -191,21 +190,19 @@ export const MASTER_FAQ = [
 ];
 
 export const COMPARISON = [
-  { name: 'Classic 6-panel', slug: 'classic-baseball-cap', price: 4.6, sample: '2–4 days', bulk: '12–18 days', use: 'Brand launches, promo' },
-  { name: 'Dad hat', slug: 'dad-hats', price: 4.4, sample: '2–4 days', bulk: '12–18 days', use: 'Boutique, lifestyle' },
-  { name: 'Fitted cap', slug: 'fitted-caps', price: 5.2, sample: '2–4 days', bulk: '12–18 days', use: 'Premium retail' },
-  { name: 'Snapback', slug: 'snapback-caps', price: 5.6, sample: '2–4 days', bulk: '12–18 days', use: 'Streetwear, events' },
-  { name: 'Trucker', slug: 'trucker-caps', price: 4.8, sample: '2–4 days', bulk: '12–18 days', use: 'Events, breweries' },
-  { name: 'Golf cap', slug: 'golf-caps', price: 5.1, sample: '2–4 days', bulk: '12–18 days', use: 'Clubs, resorts' },
-  { name: 'Golf visor', slug: 'golf-visors', price: 4.3, sample: '2–4 days', bulk: '12–18 days', use: 'Tournaments' },
-  { name: 'Running cap', slug: 'tennis-running-caps', price: 4.7, sample: '2–4 days', bulk: '12–18 days', use: 'Race events' },
-  { name: 'Cotton bucket', slug: 'cotton-bucket-hats', price: 4.5, sample: '2–4 days', bulk: '12–18 days', use: 'Summer, festivals' },
-  { name: 'Nylon bucket', slug: 'nylon-waterproof-bucket-hats', price: 4.9, sample: '2–4 days', bulk: '12–18 days', use: 'Outdoor, rain' },
-  { name: 'Mesh bucket', slug: 'mesh-bucket-hats', price: 4.6, sample: '2–4 days', bulk: '12–18 days', use: 'Festival, resort' },
-  { name: 'Wide brim bucket', slug: 'wide-brim-bucket-hats', price: 5.0, sample: '2–4 days', bulk: '12–18 days', use: 'Sun care' },
-  { name: 'Beret', slug: 'berets', price: 4.2, sample: '2–4 days', bulk: '12–18 days', use: 'Fashion accessory' },
-  { name: 'Cowboy hat', slug: 'cowboy-hats', price: 8.6, sample: '3–4 days', bulk: '15–20 days', use: 'Western, festival' },
-  { name: 'Kids cap', slug: 'kids-baseball-caps', price: 3.9, sample: '2–4 days', bulk: '12–18 days', use: 'Kids retail' },
-  { name: 'Kids bucket', slug: 'kids-bucket-hats', price: 4.1, sample: '2–4 days', bulk: '12–18 days', use: 'Kids, resorts' },
-  { name: 'Baby sun hat', slug: 'baby-sun-hats', price: 3.6, sample: '2–4 days', bulk: '12–18 days', use: 'Baby, gift' },
+  { name: "Classic Baseball Cap", slug: 'classic-baseball-cap', price: 4.6, sample: '2–4 days', bulk: '12–18 days', use: "Brand launches, promo" },
+  { name: "Dad Hat", slug: 'dad-hats', price: 4.4, sample: '2–4 days', bulk: '12–18 days', use: "Boutique, lifestyle" },
+  { name: "Snapback Hat", slug: 'snapback-hats', price: 5.6, sample: '2–4 days', bulk: '12–18 days', use: "Streetwear, events" },
+  { name: "Trucker Hat / Mesh Cap", slug: 'trucker-hats', price: 4.8, sample: '2–4 days', bulk: '12–18 days', use: "Events, breweries" },
+  { name: "Cotton Bucket Hat", slug: 'cotton-bucket-hats', price: 4.5, sample: '2–4 days', bulk: '12–18 days', use: "Summer, festivals" },
+  { name: "Mesh Bucket Hat", slug: 'mesh-bucket-hats', price: 4.6, sample: '2–4 days', bulk: '12–18 days', use: "Festival, resort" },
+  { name: "Golf Cap", slug: 'golf-caps', price: 5.1, sample: '2–4 days', bulk: '12–18 days', use: "Clubs, resorts" },
+  { name: "Golf Visor", slug: 'golf-visors', price: 4.3, sample: '2–4 days', bulk: '12–18 days', use: "Tournaments" },
+  { name: "Kids Baseball Cap", slug: 'kids-baseball-caps', price: 3.9, sample: '2–4 days', bulk: '12–18 days', use: "Kids retail" },
+  { name: "Kids Bucket Hat", slug: 'kids-bucket-hats', price: 4.1, sample: '2–4 days', bulk: '12–18 days', use: "Kids, resorts" },
+  { name: "Baby Sun Hat", slug: 'baby-sun-hats', price: 3.6, sample: '2–4 days', bulk: '12–18 days', use: "Baby, gift" },
+  { name: "NFL Baseball Caps", slug: 'nfl-baseball-caps', price: 4.8, sample: '2–4 days', bulk: '12–18 days', use: "Licensed fan retail" },
+  { name: "NBA Baseball Caps", slug: 'nba-baseball-caps', price: 4.8, sample: '2–4 days', bulk: '12–18 days', use: "Licensed fan retail" },
+  { name: "MLB Baseball Caps", slug: 'mlb-baseball-caps', price: 4.8, sample: '2–4 days', bulk: '12–18 days', use: "Licensed fan retail" },
+  { name: "NHL Baseball Caps", slug: 'nhl-baseball-caps', price: 4.8, sample: '2–4 days', bulk: '12–18 days', use: "Licensed fan retail" },
 ];

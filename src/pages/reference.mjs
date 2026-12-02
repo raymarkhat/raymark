@@ -94,9 +94,9 @@ ${ctaBand({})}
 
   return page({
     url: '/shop/',
-    title: 'All Custom Hat Styles — 28 Builds From 10 Pcs',
+    title: 'All Custom Cap Styles — 15 Builds From 10 Pcs',
     description:
-      'Every Raymark build in one filterable catalogue: baseball caps, snapbacks, truckers, golf caps, bucket hats, berets, cowboy hats, kids hats and the custom program. From $3.59/pc.',
+      'Every Raymark build in one filterable catalogue: custom baseball caps, snapbacks, truckers, bucket hats, golf caps, kids hats and branded fan caps. From $3.59/pc.',
     active: 'Shop',
     body,
     jsonLd: [
@@ -108,15 +108,16 @@ ${ctaBand({})}
 
 /* ------------------------------------------------------------- size guide */
 export function sizeGuidePage() {
-  const adultSets = ['classic', 'dad', 'fitted', 'snapback', 'trucker', 'golf', 'visor', 'running', 'bucket', 'wideBucket', 'beret', 'cowboy'];
-  const kidSets = ['kidsCap', 'kidsBucket', 'baby'];
+  const isKids = (p) => ['kidsCap', 'kidsBucket', 'baby'].includes(p.sizeKey);
+  const adult = PRODUCTS.filter((p) => !isKids(p));
+  const kids = PRODUCTS.filter(isKids);
 
   const faqs = [
     { q: 'How do I measure head circumference?', a: 'Run a soft tape around the head about 1 cm above the eyebrows and over the widest part at the back. Keep it level and snug — not tight. That number in centimetres is your size.' },
-    { q: 'What does OSFM mean?', a: 'One size fits most. On our caps it covers 55–61 cm thanks to a metal buckle or hook-and-loop strap, which gives about 6 cm of adjustment.' },
-    { q: 'What if my measurement is between sizes?', a: 'For adjustable caps, use OSFM. For fitted caps, go up a size — a cap that is slightly loose can be padded with a sweatband insert, but one that is too tight cannot be stretched reliably.' },
+    { q: 'What does OSFM mean?', a: 'One size fits most. On our caps it covers 55–61 cm thanks to an adjustable closure — metal buckle, hook-and-loop or plastic snap, depending on the style.' },
     { q: 'Do you make custom sizes?', a: 'Yes, on every style, at the same per-piece price. Send a measurement range, a size grading sheet or a cap that fits and we will pattern to it.' },
-    { q: 'How do kids sizes work?', a: 'Three blocks: 47–51 cm for 2–4 years, 48–56 cm for 4–7 and 52–58 cm for 7–12. Baby sun hats are 43–49 cm for 6–24 months. Age bands overlap because head size varies more than age.' },
+    { q: 'How do kids sizes work?', a: 'Kids caps: 47–51 cm for 2–4 years, 48–56 cm for 4–7 and 52–58 cm for 7–12. Kids buckets: 47–51, 49–55 and 52–58 cm. Baby sun hats: 43–49 cm for 6–24 months.' },
+    { q: 'Where is the closure listed?', a: 'Closure hardware is part of the product specification rather than the size table: metal buckle or hook-and-loop on the Classic Baseball Cap, hook-and-loop on the Dad Hat, plastic snap on the Snapback Hat, and metal buckle or plastic snap on the Trucker Hat / Mesh Cap.' },
     { q: 'Do caps shrink?', a: 'Cotton twill shrinks 2–3% on the first wash, which is built into the pattern. Washed and garment-dyed cottons are pre-shrunk. Poly-cotton shrinks under 1%.' },
   ];
 
@@ -127,7 +128,7 @@ export function sizeGuidePage() {
   <div class="wrap">
     <span class="eyebrow">Reference</span>
     <h1>Cap size guide.</h1>
-    <p class="lede" style="margin-top:16px">Every style's standard size block, the circumference it covers, and how to measure a head properly. Custom Size is available on all of them at the same per-piece price.</p>
+    <p class="lede" style="margin-top:16px">Every style's size block and the circumference it covers. Custom Size is available on all of them at the same per-piece price.</p>
   </div>
 </section>
 
@@ -144,26 +145,25 @@ export function sizeGuidePage() {
           <li><b>Measure twice.</b> Hair volume changes the reading by up to 1 cm.</li>
         </ol>
         <div class="callout callout--note mt-2">
-          <strong>Between two sizes?</strong>
-          <p class="small mb-0">Adjustable caps: take OSFM. Fitted caps: size up. A loose fitted cap can be padded; a tight one will not stretch comfortably.</p>
+          <strong>Between sizes?</strong>
+          <p class="small mb-0">Every adult style in the catalogue is adjustable, so take OSFM. If a style still does not fit, we cut a Custom Size block at the same per-piece price.</p>
         </div>
       </div>
       <div>
         <h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:16px">Adult sizes by style</h2>
         ${dataTable({
           head: ['Style', 'Size block', 'Circumference'],
-          rows: adultSets.map((k) => {
-            const set = SIZE_SETS[k];
-            const labels = set.rows.map((r) => r.label).filter((l) => l !== 'Custom Size');
-            const first = set.rows[0];
+          rows: adult.map((p) => {
+            const set = SIZE_SETS[p.sizeKey];
+            const rows = set.rows.filter((r) => !r.custom);
             return [
-              esc(set.summary.split(',')[0]),
-              labels.length > 3 ? `${labels[0]}–${labels[labels.length - 1]} (${labels.length} sizes)` : labels.join(' · '),
-              esc(first.cm),
+              esc(p.name),
+              esc(rows.map((r) => r.label).join(' · ')),
+              esc(rows.map((r) => r.cm).join(' · ')),
             ];
           }),
         })}
-        <p class="small muted mt-2">All sizes above also come in Custom Size. <a href="/contact/">Send a measurement sheet</a> for grading.</p>
+        <p class="small muted mt-2">All styles also come in Custom Size. <a href="/contact/">Send a measurement sheet</a> for grading.</p>
       </div>
     </div>
   </div>
@@ -176,25 +176,30 @@ export function sizeGuidePage() {
         <h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:16px">Kids and baby</h2>
         ${dataTable({
           head: ['Style', 'Age block', 'Circumference'],
-          rows: kidSets.flatMap((k) => SIZE_SETS[k].rows.filter((r) => !r.custom).map((r) => [esc(SIZE_SETS[k].summary.split(',')[0]), esc(r.label), esc(r.cm)])),
+          rows: kids.flatMap((p) =>
+            SIZE_SETS[p.sizeKey].rows
+              .filter((r) => !r.custom)
+              .map((r) => [esc(p.name), esc(r.label), esc(r.cm)])
+          ),
         })}
       </div>
       <div>
-        <h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:16px">Fitted cap grading</h2>
+        <h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:16px">Closures by style</h2>
         ${dataTable({
-          head: ['Size', 'Circumference', 'Typical adult fit'],
+          head: ['Style', 'Closure'],
           rows: [
-            ['XS', '54.9 cm', 'Small adult / youth'],
-            ['S', '55.8 cm', 'Small adult'],
-            ['M', '56.8 cm', 'Average adult'],
-            ['L', '57.7 cm', 'Average to large adult'],
-            ['XL', '59.6 cm', 'Large adult'],
-            ['XXL', '60.6 cm', 'XL adult'],
-            ['XXXL', '61.5 cm', 'XL adult'],
-            ['XXXXL', '63.5 cm', 'Extra large adult'],
+            ['Classic Baseball Cap', 'Metal buckle or hook-and-loop'],
+            ['Dad Hat', 'Hook-and-loop'],
+            ['Snapback Hat', 'Plastic snap, 7 positions'],
+            ['Trucker Hat / Mesh Cap', 'Metal buckle or plastic snap'],
+            ['Cotton / Mesh Bucket Hat', 'Internal drawcord'],
+            ['Golf Cap / Golf Visor', 'Hook-and-loop'],
+            ['Kids Baseball / Bucket', 'Hook-and-loop; chin strap optional'],
+            ['Baby Sun Hat', 'Soft elastic band + breakaway chin strap'],
+            ['Branded Fan Caps', 'Metal buckle, hook-and-loop or plastic snap'],
           ],
         })}
-        <p class="small muted mt-2">Fitted caps have no adjuster, so the block matters. We hold all eight and grade in 0.5 cm steps on a Custom Size order.</p>
+        <p class="small muted mt-2">Custom Size is available on every style at the same per-piece price.</p>
       </div>
     </div>
   </div>
@@ -209,9 +214,9 @@ ${ctaBand({ title: 'Send a cap that fits.', text: 'If your market has an unusual
 
   return page({
     url: '/size-guide/',
-    title: 'Cap Size Guide — OSFM, Fitted Sizes and Custom Sizing',
+    title: 'Cap Size Guide — OSFM, Kids Sizes and Custom Sizing',
     description:
-      'Every style’s size block in centimetres: OSFM 55–61 cm adjustable, fitted XS 54.9 cm to XXXXL 63.5 cm, kids 2–12 years, baby 6–24 months. How to measure and order a custom size.',
+      'Every style’s size block in centimetres: OSFM 55–61 cm caps, 55–60 cm buckets, kids 2–12 years, baby 6–24 months, plus a Custom Size option on every style.',
     active: 'Factory',
     body,
     jsonLd: [

@@ -105,7 +105,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
   // --- 1. product page: tiers, total, add to quote list -------------------
-  await goto('/custom-hat/custom-baseball-caps/');
+  await goto('/custom-baseball-caps/classic-baseball-cap/');
   const tierPrice = await evalJs(`document.querySelector('.tier-table [data-tier="50"] td:last-child').textContent.trim()`);
   check('tier table shows the 50-pc price', tierPrice === '$4.60', tierPrice);
 
@@ -132,7 +132,7 @@ try {
   const rows = await evalJs(`document.querySelectorAll('.cart-row').length`);
   check('quote list renders the row', rows === 1, String(rows));
   const wa = await evalJs(`document.querySelector('[data-cart-wa]').href`);
-  check('WhatsApp link is prefilled', wa.startsWith('https://wa.me/8615954358307?text=') && decodeURIComponent(wa).includes('Custom Baseball Caps'), wa.slice(0, 90));
+  check('WhatsApp link is prefilled', wa.startsWith('https://wa.me/8615954358307?text=') && decodeURIComponent(wa).includes('Classic Baseball Cap'), wa.slice(0, 90));
   const mail = await evalJs(`document.querySelector('[data-cart-mail]').href`);
   check('email link targets info@raymarkhat.com', mail.startsWith('mailto:info@raymarkhat.com?'), mail.slice(0, 60));
   await evalJs(`(() => { const s = document.querySelector('#ship-to'); s.value = 'Los Angeles, CA 90015'; s.dispatchEvent(new Event('input', {bubbles:true})); })()`);
@@ -171,10 +171,10 @@ try {
 
   // --- 4. shop filter -----------------------------------------------------
   await goto('/shop/');
-  await evalJs(`document.querySelector('[data-filter="custom-hat"]').click()`);
+  await evalJs(`document.querySelector('[data-filter="custom-baseball-caps"]').click()`);
   await sleep(250);
   const visible = await evalJs(`[...document.querySelectorAll('[data-item]')].filter(e => !e.hidden).length`);
-  check('category filter shows 7 custom builds', visible === 7, String(visible));
+  check('category filter shows 4 baseball builds', visible === 4, String(visible));
   await evalJs(`(() => { const s = document.querySelector('[data-shop-search]'); s.value = 'trucker'; s.dispatchEvent(new Event('input', {bubbles:true})); })()`);
   await sleep(250);
   const visible2 = await evalJs(`[...document.querySelectorAll('[data-item]')].filter(e => !e.hidden).length`);
@@ -203,7 +203,7 @@ try {
 
   // --- 7. mobile overflow -------------------------------------------------
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  for (const p of ['/', '/shop/', '/pricing/', '/custom-hat/custom-baseball-caps/', '/inquiry-cart/', '/guides/custom-cap-moq-guide/']) {
+  for (const p of ['/', '/shop/', '/pricing/', '/custom-baseball-caps/classic-baseball-cap/', '/inquiry-cart/', '/guides/custom-cap-moq-guide/']) {
     await goto(p);
     const sw = await evalJs(`document.documentElement.scrollWidth`);
     check(`no horizontal overflow at 390px ${p}`, sw <= 390, `${sw}px`);

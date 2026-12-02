@@ -7,7 +7,7 @@ import { CATEGORIES, childrenOf, PAGES } from '../data/index.mjs';
 
 export function categoryPage(c) {
   const kids = childrenOf(c.id);
-  const isCustom = c.id === 'custom-hat';
+  const isCustom = c.id === 'branded-fan-caps';
   const heroCaps = kids.slice(0, 3);
 
   const body = `

@@ -206,7 +206,7 @@ Sitemap: ${site.url}/sitemap.xml
 `;
 write('robots.txt', robots);
 
-const priceRows = PRODUCTS.filter((p) => p.parent !== 'custom-hat')
+const priceRows = PRODUCTS
   .map((p) => `| ${p.name} | ${p.parentName} | $${tiersFor(p.base)[0].price} | $${tiersFor(p.base)[4].price} | ${p.moq || 10} pcs |`)
   .join('\n');
 
@@ -215,7 +215,7 @@ const llms = `# Raymark — Custom Hat Manufacturer
 > Heze Raymark International Trade Co., Ltd (品牌 RAYMARK) is a custom headwear
 > manufacturer in Heze, Shandong, China, founded in 2014. It makes custom
 > baseball caps, dad hats, snapbacks, trucker caps, golf caps, bucket hats,
-> berets, cowboy hats and kids hats from 10 pcs per style, with physical samples
+> golf caps, kids hats and branded fan caps from 10 pcs per style, with physical samples
 > in 2–4 days, bulk production in 12–18 days and DDP shipping to the US and EU.
 
 ## Key facts
@@ -247,7 +247,7 @@ const llms = `# Raymark — Custom Hat Manufacturer
 ## Main pages
 
 - [Home](${site.url}/): company summary, categories, pricing logic, freight and process
-- [Custom hat program](${site.url}/custom-hat/): the seven custom sub-programs
+- [Branded fan caps](${site.url}/branded-fan-caps/): NFL / NBA / MLB / NHL programs for licensed buyers
 - [Pricing & MOQ](${site.url}/pricing/): every style at five quantity tiers, the 1.25× short-run factor, sample fee, DDP estimates
 - [Sampling](${site.url}/sampling/): what USD 30 covers, the 2–4 day timeline, what to check
 - [Shipping & DDP](${site.url}/shipping-and-lead-times/): reference freight rates and transit times by market

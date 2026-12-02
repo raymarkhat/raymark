@@ -129,6 +129,8 @@ export function productPage(p) {
         <p class="form-note mt-2 mb-0">No payment online. Adding caps builds a quote list you can send by WhatsApp or email — we reply with a priced quote and a proof.</p>
       </div>
 
+      ${p.disclaimer ? `<div class="callout callout--warn mt-3"><strong>Licensing</strong><p class="small mb-0">${esc(p.disclaimer)}</p></div>` : ''}
+
       ${notice(`<strong>${site.commercial.moq} pcs minimum</strong> per style, colour and logo. Sizes can be mixed. Sampling <strong>${site.commercial.sampleFee} USD</strong> per style, credited back at ${site.commercial.sampleRefundAt} pcs.`)}
 
       <div class="mt-3">
@@ -177,8 +179,8 @@ export function productPage(p) {
       <div>
         <h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:16px">Sizes and fit</h2>
         ${dataTable({
-          head: ['Size', 'Circumference', 'Notes'],
-          rows: p.sizeRows.map((r) => [esc(r.label), esc(r.cm), esc(r.note || '—')]),
+          head: ['Size', 'Circumference'],
+          rows: p.sizeRows.map((r) => [esc(r.label), esc(r.cm)]),
         })}
         <p class="small muted mt-2">Every style can be cut to a <a href="/size-guide/">custom size</a>. Send a measurement sheet or a cap that fits and we grade to it at the same per-piece price.</p>
       </div>
@@ -228,7 +230,7 @@ ${ctaBand({})}
     url: p.path,
     title: p.serp,
     description: metaDescription(p, tiers),
-    active: parent.id === 'custom-hat' ? 'Custom' : 'Shop',
+    active: 'Shop',
     body,
     ogImage: `/assets/img/og/${p.slug}.png`,
     ogType: 'product',

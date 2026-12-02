@@ -225,7 +225,7 @@ export function cartPage() {
     <div data-cart-root>
       <div class="cart-empty" data-cart-empty>
         <h2 style="font-size:1.4rem;margin-bottom:8px">Nothing on the list yet.</h2>
-        <p class="muted">Start from the <a href="/shop/">catalogue</a>, the <a href="/custom-hat/">custom program</a> or the <a href="/pricing/">price list</a>.</p>
+        <p class="muted">Start from the <a href="/shop/">catalogue</a>, the <a href="/custom-baseball-caps/">custom cap range</a> or the <a href="/pricing/">price list</a>.</p>
         <a class="btn btn--red mt-2" href="/shop/">Browse styles ${ICON.arrow}</a>
       </div>
       <div class="cart-list" data-cart-list hidden></div>
