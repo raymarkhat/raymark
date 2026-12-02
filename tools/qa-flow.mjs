@@ -81,7 +81,12 @@ try {
   };
   const goto = async (p) => {
     await send('Page.navigate', { url: BASE + p });
-    await sleep(700);
+    for (let i = 0; i < 40; i++) {
+      await sleep(150);
+      const ready = await evalJs(`document.readyState`);
+      if (ready === 'complete') break;
+    }
+    await sleep(450);
   };
   const shot = async (name, height = 900, width = 1440) => {
     const m = await send('Page.getLayoutMetrics');
@@ -148,6 +153,7 @@ try {
   const q = JSON.parse(quad);
   check('quote list shows 4 actions in 2 columns', q.ok && q.cols === 2 && q.btns.length === 4, quad);
   check('action labels are WhatsApp / E-Mail / Copy / Add More', (q.btns || []).join('|') === 'WhatsApp|E-Mail|Copy|Add More', (q.btns || []).join('|'));
+  await shot('cart-quad.png', 900, 1440);
 
   await evalJs(`document.querySelector('[data-cart-copy]').click()`);
   await sleep(1600);
