@@ -1269,3 +1269,50 @@ input[type="range"] { accent-color: var(--red); height: 6px; }
   .buybox__total { order: 2; }
   .buybox__actions .btn { font-size: .84rem; }
 }
+
+/* ---------- solid button variant ---------- */
+.btn--ink { --bg: var(--ink); --bd: var(--ink); --fg: var(--cream); }
+.btn--ink:hover { --bg: #000; --bd: #000; --fg: #fff; }
+
+/* ---------- compact buybox: tighter quantity row, price link inline ---------- */
+.buybox { padding: 18px; }
+.buybox__row { gap: 10px; }
+.qty button { width: 34px; height: 36px; }
+.qty input { width: 54px; height: 36px; }
+.buybox__total b { font-size: 1.22rem; }
+.buybox__add { flex: 1 1 auto; min-width: 0; padding-inline: 14px; font-size: .9rem; }
+
+.buybox__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: nowrap;
+}
+.buybox__actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 12px;
+  font-size: .85rem;
+  gap: 7px;
+}
+.buybox__actions .btn svg { flex: none; }
+.buybox__pricelink {
+  flex: 0 0 auto;
+  font-size: .76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.buybox__pricelink svg { width: 13px; height: 13px; }
+.buybox__pricelink:hover { color: var(--red); }
+
+@media (max-width: 620px) {
+  .buybox__actions { flex-wrap: wrap; }
+  .buybox__pricelink { flex: 1 1 100%; margin-top: 6px; }
+}

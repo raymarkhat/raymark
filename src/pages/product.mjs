@@ -122,11 +122,9 @@ export function productPage(p) {
           <div class="buybox__total"><b data-total>$${money(p.base * 1.25 * 10)}</b><span data-unit>$${first.price} / pc</span></div>
         </div>
         <div class="buybox__actions">
-          <a class="btn btn--ghost" data-product-wa href="${waLink(quoteText)}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a>
-          <a class="btn btn--ghost" data-product-mail href="${mailLink(`Quote: ${p.name}`, quoteText)}">${ICON.mail} E-Mail</a>
-        </div>
-        <div class="mt-2">
-          <a class="link-arrow" href="/pricing/" style="font-size:.82rem">Full price list</a>
+          <a class="btn btn--ink" data-product-wa href="${waLink(quoteText)}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a>
+          <a class="btn btn--red" data-product-mail href="${mailLink(`Quote: ${p.name}`, quoteText)}">${ICON.mail} E-Mail</a>
+          <a class="buybox__pricelink" href="/pricing/">Full price list ${ICON.arrow}</a>
         </div>
         <p class="form-note mt-2 mb-0">No payment online. Adding caps builds a quote list you can send by WhatsApp or email — we reply with a priced quote and a proof.</p>
       </div>
