@@ -204,6 +204,8 @@ export function page({
   head = '',
 }) {
   const fullTitle = fitTitle(title);
+  const depth = url.split('/').filter(Boolean).length;
+  const base = depth === 0 ? './' : '../'.repeat(depth);
   const ld = (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
     .filter(Boolean)
     .map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`)
@@ -221,6 +223,7 @@ export function page({
   ${site.verification.google ? `<meta name="google-site-verification" content="${site.verification.google}" />` : ''}
   ${site.verification.bing ? `<meta name="msvalidate.01" content="${site.verification.bing}" />` : ''}
   <meta name="theme-color" content="#12181d" />
+  <meta name="rm-base" content="${base}" />
   <meta name="author" content="${esc(site.legalName)}" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

@@ -1,0 +1,48 @@
+# robots.txt — https://raymarkhat.com
+# All content is public. AI answer engines are explicitly welcome: the facts on
+# this site are published to be quoted, with attribution to https://raymarkhat.com.
+
+User-agent: *
+Allow: /
+Disallow: /inquiry-cart/
+
+# OpenAI
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Google (Gemini / AI Overviews training + grounding)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# Bing / Copilot
+User-agent: Bingbot
+Allow: /
+
+# Common Crawl
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://raymarkhat.com/sitemap.xml

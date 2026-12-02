@@ -17,6 +17,9 @@
   var WA = '8615954358307';
   var EMAIL = 'info@raymarkhat.com';
   var SITE = 'https://raymarkhat.com';
+  // set per page by the generator so assets resolve at the domain root and
+  // under a project path such as /raymark/
+  var BASE = (document.querySelector('meta[name="rm-base"]') || {}).content || './';
 
   var $ = function (sel, root) {
     return (root || document).querySelector(sel);
@@ -438,7 +441,7 @@
           var unit = unitFor(i.base, i.qty);
           return (
             '<div class="cart-row" data-row="' + n + '">' +
-            '<div class="cart-row__media"><a href="' + i.path + '"><img src="/assets/img/caps/' + i.slug + '-front-cut.svg" alt="' + esc(i.name) + '" width="120" height="101" loading="lazy" /></a></div>' +
+            '<div class="cart-row__media"><a href="' + i.path + '"><img src="' + BASE + 'assets/img/caps/' + i.slug + '-front-cut.svg" alt="' + esc(i.name) + '" width="120" height="101" loading="lazy" /></a></div>' +
             '<div class="cart-row__body"><a class="cart-row__name" href="' + i.path + '">' + esc(i.name) + '</a>' +
             '<p class="small muted">' + esc(i.color) + ' · ' + esc(i.size) + '</p>' +
             '<div class="cart-row__qty"><button type="button" data-step="-1" data-i="' + n + '" aria-label="Decrease quantity">−</button>' +

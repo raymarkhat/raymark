@@ -19,8 +19,24 @@ const written = [];
 function write(rel, content) {
   const file = path.join(DIST, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
+  // HTML is written with depth-aware relative paths so the same build works at
+  // the domain root (raymarkhat.com) and under a project path (/raymark/).
+  if (rel.endsWith('.html') && rel !== '404.html') content = relativize(content, rel);
   fs.writeFileSync(file, content);
   written.push(rel);
+}
+
+/** Turn root-relative href/src into page-depth-relative ones. */
+function relativize(html, relFile) {
+  const depth = relFile.split('/').length - 1; // index.html at root => 0
+  const prefix = depth === 0 ? './' : '../'.repeat(depth);
+  return html.replace(/(\s(?:href|src)=")\/(?!\/)/g, (_, p1) => p1 + prefix);
+}
+
+/** Prefix for the <meta name="rm-base"> tag, used by app.js for runtime URLs. */
+function basePrefix(url) {
+  const depth = url.split('/').filter(Boolean).length;
+  return depth === 0 ? './' : '../'.repeat(depth);
 }
 
 const today = new Date().toISOString().slice(0, 10);

@@ -80,16 +80,22 @@ for (const file of pages) {
     if (!/\balt="/.test(tag)) errors.push(`${r}: <img> without alt — ${tag.slice(0, 80)}`);
   }
 
-  // internal links resolve
-  for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
-    let href = m[1];
-    if (/\.(svg|png|ico|css|js|xml|txt|webmanifest)$/.test(href)) {
-      if (!fs.existsSync(path.join(DIST, href))) errors.push(`${r}: missing asset ${href}`);
+  // internal links and assets resolve (both root-relative and page-relative)
+  const pageUrl = r.replace(/index\.html$/, '');
+  for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const raw = m[1];
+    if (/^(https?:|mailto:|tel:|data:|javascript:|#)/i.test(raw)) continue;
+    let url;
+    try {
+      url = new URL(raw, 'https://local.test' + pageUrl);
+    } catch {
       continue;
     }
-    if (href === '/') continue;
-    const target = href.endsWith('/') ? `${href}index.html` : href;
-    if (!fs.existsSync(path.join(DIST, target))) errors.push(`${r}: broken link ${href}`);
+    if (url.origin !== 'https://local.test') continue;
+    const p = decodeURIComponent(url.pathname);
+    if (p === '/') continue;
+    const target = p.endsWith('/') ? `${p}index.html` : p;
+    if (!fs.existsSync(path.join(DIST, target))) errors.push(`${r}: broken link ${raw}`);
   }
 
   if (titles.has(title)) errors.push(`duplicate title: "${title}" (${r} & ${titles.get(title)})`);

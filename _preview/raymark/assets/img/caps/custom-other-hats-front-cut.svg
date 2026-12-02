@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760" role="img" aria-label="Custom Other Hats — front view">
+  <defs>
+    <linearGradient id="shade-customotft" x1="0.1" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".2"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="cyl-customotft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity=".26"/>
+      <stop offset=".12" stop-color="#000000" stop-opacity=".1"/>
+      <stop offset=".34" stop-color="#ffffff" stop-opacity=".1"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset=".78" stop-color="#000000" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="brimface-customotft" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".14"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="shadow-customotft" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#1a1408" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#1a1408" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgg-customotft" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#ede7da"/>
+      <stop offset="1" stop-color="#d4cebf"/>
+    </linearGradient>
+    
+  </defs>
+  <g transform="translate(450 386) scale(1.18) translate(-450 -386)"><path d="M 330 458 L 570 458 L 566 498 C 520 514 380 514 334 498 Z" fill="#3c3f42"/>
+<path d="M 330 458 L 570 458 L 566 498 C 520 514 380 514 334 498 Z" fill="url(#shade-customotft)"/>
+<path d="M 170 410 C 178 356 300 330 452 330 C 606 330 700 356 708 410 C 712 440 698 458 658 462 L 244 462 C 204 458 168 440 170 410 Z" fill="#3c3f42"/>
+<path d="M 170 410 C 178 356 300 330 452 330 C 606 330 700 356 708 410 C 712 440 698 458 658 462 L 244 462 C 204 458 168 440 170 410 Z" fill="url(#shade-customotft)"/>
+<path d="M 170 410 C 178 356 300 330 452 330 C 606 330 700 356 708 410 C 712 440 698 458 658 462 L 244 462 C 204 458 168 440 170 410 Z" fill="url(#cyl-customotft)" opacity=".55"/>
+<path d="M 240 386 C 300 350 380 338 450 338 C 520 338 600 350 656 384" fill="none"
+      stroke="#808284" stroke-width="2.4" opacity=".2" stroke-linecap="round"/>
+<path d="M 170 410 C 178 356 300 330 452 330 C 606 330 700 356 708 410 C 712 440 698 458 658 462 L 244 462 C 204 458 168 440 170 410 Z" fill="none" stroke="#1e2021" stroke-width="2" opacity=".2"/>
+<path d="M 450 334 l 0 -12" stroke="#27292b" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<circle cx="450" cy="318" r="5" fill="#2d2f32"/>
+<text x="450" y="424" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif"
+    font-weight="900" font-size="34.0" letter-spacing="4.0"
+    fill="#c3a97e">YOUR LOGO</text></g>
+</svg>

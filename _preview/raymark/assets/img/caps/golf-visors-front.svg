@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760" role="img" aria-label="Golf Visor — front view">
+  <defs>
+    <linearGradient id="shade-golfvisof" x1="0.1" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".2"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="cyl-golfvisof" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity=".26"/>
+      <stop offset=".12" stop-color="#000000" stop-opacity=".1"/>
+      <stop offset=".34" stop-color="#ffffff" stop-opacity=".1"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset=".78" stop-color="#000000" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="brimface-golfvisof" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".14"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="shadow-golfvisof" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#1a1408" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#1a1408" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgg-golfvisof" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#f2ecde"/>
+      <stop offset="1" stop-color="#d9d3c4"/>
+    </linearGradient>
+    
+  </defs>
+  <g transform="translate(450 386) scale(1.05) translate(-450 -386)"><rect width="900" height="760" fill="url(#bgg-golfvisof)"/>
+    <g opacity=".14" stroke="#78746c" stroke-width="1">
+      <line x1="0" y1="0" x2="-220" y2="760"/><line x1="128" y1="0" x2="-92" y2="760"/><line x1="256" y1="0" x2="36" y2="760"/><line x1="384" y1="0" x2="164" y2="760"/><line x1="512" y1="0" x2="292" y2="760"/><line x1="640" y1="0" x2="420" y2="760"/><line x1="768" y1="0" x2="548" y2="760"/><line x1="896" y1="0" x2="676" y2="760"/>
+    </g><ellipse cx="452" cy="606" rx="280" ry="24" fill="url(#shadow-golfvisof)"/><path d="M 258 470 C 258 386 330 320 450 320 C 570 320 642 386 642 470 L 584 470 C 584 400 526 368 450 368 C 374 368 316 400 316 470 Z" fill="#4f5541" fill-rule="evenodd"/>
+<path d="M 258 470 C 258 386 330 320 450 320 C 570 320 642 386 642 470 L 584 470 C 584 400 526 368 450 368 C 374 368 316 400 316 470 Z" fill="url(#shade-golfvisof)" fill-rule="evenodd"/>
+<path d="M 258 470 C 258 386 330 320 450 320 C 570 320 642 386 642 470 L 584 470 C 584 400 526 368 450 368 C 374 368 316 400 316 470 Z" fill="none" stroke="#2f3327" stroke-width="2" opacity=".26"/>
+<path d="M 250 468 C 330 456 570 456 650 468 C 700 505 620 588 450 588 C 280 588 200 505 250 468 Z" fill="#4f5541"/>
+<path d="M 250 468 C 330 456 570 456 650 468 C 700 505 620 588 450 588 C 280 588 200 505 250 468 Z" fill="url(#brimface-golfvisof)"/>
+<path d="M 250 468 C 330 456 570 456 650 468 C 700 505 620 588 450 588 C 280 588 200 505 250 468 Z" fill="none" stroke="#2b2f24" stroke-width="2.4" opacity=".26"/>
+<path d="M 208 476 C 298 524 602 524 692 476" fill="none" stroke="#c3a97e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 9" opacity="0.38"/>
+<path d="M 234 494 C 316 536 584 536 666 494" fill="none" stroke="#c3a97e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 9" opacity="0.30"/>
+<path d="M 300 462 C 360 446 540 446 600 462" fill="none" stroke="#2b2f24" stroke-width="2" opacity=".18"/>
+<text x="450" y="432" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif"
+    font-weight="900" font-size="31.0" letter-spacing="3.0"
+    fill="#f4f1e8">RAYMARK</text></g>
+</svg>

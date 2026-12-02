@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760" role="img" aria-label="Cowboy Hat — detail view">
+  <defs>
+    <linearGradient id="shade-cowboyhadt" x1="0.1" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".2"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="cyl-cowboyhadt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity=".26"/>
+      <stop offset=".12" stop-color="#000000" stop-opacity=".1"/>
+      <stop offset=".34" stop-color="#ffffff" stop-opacity=".1"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset=".78" stop-color="#000000" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="brimface-cowboyhadt" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".14"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="shadow-cowboyhadt" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#1a1408" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#1a1408" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgg-cowboyhadt" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#f2ecde"/>
+      <stop offset="1" stop-color="#d9d3c4"/>
+    </linearGradient>
+    
+  </defs>
+  <g transform="translate(450 386) scale(1.18) translate(-450 -386)"><g transform="translate(-375,-215) scale(1.85)">
+        <rect x="200" y="110" width="1000" height="580" fill="#f0e9d9"/>
+        <path d="M 116 400 C 250 448 650 448 784 400 C 800 452 748 512 630 536 C 552 552 348 552 270 536 C 152 512 100 452 116 400 Z" fill="#b99b6d"/>
+<path d="M 116 400 C 250 448 650 448 784 400 C 800 452 748 512 630 536 C 552 552 348 552 270 536 C 152 512 100 452 116 400 Z" fill="url(#brimface-cowboyhadt)"/>
+<path d="M 116 400 C 250 448 650 448 784 400 C 800 452 748 512 630 536 C 552 552 348 552 270 536 C 152 512 100 452 116 400 Z" fill="none" stroke="#66553c" stroke-width="2.6" opacity=".26"/>
+<path d="M 150 470 C 260 508 640 508 750 470" fill="none" stroke="#8a6f45" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 10" opacity="0.34"/>
+<path d="M 306 442 C 306 344 334 288 366 278 C 396 270 424 306 450 306 C 476 306 504 270 534 278 C 566 288 594 344 594 442 Z" fill="#c3a97e"/>
+<path d="M 306 442 C 306 344 334 288 366 278 C 396 270 424 306 450 306 C 476 306 504 270 534 278 C 566 288 594 344 594 442 Z" fill="url(#shade-cowboyhadt)"/>
+<path d="M 306 442 C 306 344 334 288 366 278 C 396 270 424 306 450 306 C 476 306 504 270 534 278 C 566 288 594 344 594 442 Z" fill="url(#cyl-cowboyhadt)" opacity=".7"/>
+<path d="M 306 442 C 306 344 334 288 366 278 C 396 270 424 306 450 306 C 476 306 504 270 534 278 C 566 288 594 344 594 442 Z" fill="none" stroke="#62553f" stroke-width="2" opacity=".22"/>
+<path d="M 366 284 C 400 320 420 330 450 330 C 480 330 500 320 534 284" fill="none"
+      stroke="#62553f" stroke-width="3" opacity=".22" stroke-linecap="round"/>
+<path d="M 310 400 C 350 414 550 414 590 400 L 588 428 C 550 442 350 442 312 428 Z" fill="#b99b6d"/>
+<path d="M 310 400 C 350 414 550 414 590 400 L 588 428 C 550 442 350 442 312 428 Z" fill="url(#shade-cowboyhadt)"/>
+<rect x="432" y="402" width="36" height="30" rx="3" fill="#2c353c" opacity=".9"/>
+<text x="450" y="372" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif"
+    font-weight="900" font-size="30.0" letter-spacing="3.0"
+    fill="#2c353c">RAYMARK</text>
+      </g></g>
+</svg>
