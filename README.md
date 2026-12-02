@@ -63,7 +63,7 @@ raymarkhat/
 
 ---
 
-## 3. Page map (57 indexable URLs)
+## 3. Page map (56 indexable URLs)
 
 | Section | URLs |
 | --- | --- |
@@ -121,7 +121,7 @@ After editing: `node build.mjs && node tools/audit.mjs`.
 
 **Site-wide**
 
-- `sitemap.xml` (57 URLs, lastmod, priority), `robots.txt` that explicitly allows GPTBot,
+- `sitemap.xml` (56 URLs, lastmod, priority), `robots.txt` that explicitly allows GPTBot,
   OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot,
   Google-Extended, Bingbot and CCBot.
 - `llms.txt`: a plain-text company brief with the price table, the MOQ maths, the DDP
@@ -166,7 +166,11 @@ Then:
 - **Caching → Configuration:** Caching level *Standard*, Browser TTL *Respect Existing
   Headers*, Tiered Cache on.
 - **Caching → Cache Rules:**
-  - `path matches /assets/*` → Eligible for cache, Edge TTL 1 year, Browser TTL 1 year.
+  - `path matches /assets/styles.css or /assets/app.js` → Eligible for cache, Edge TTL 1 year,
+    Browser TTL 1 year (the HTML links them with a `?v=<content-hash>` query, so a rebuild
+    busts the cache automatically).
+  - `path matches /assets/img/*` → Eligible for cache, Edge TTL 30 days (illustration art is
+    not hash-busted; purge after an art change).
   - `path matches /sitemap.xml or /llms.txt or /robots.txt` → Edge TTL 1 hour.
   - `path matches /inquiry-cart/*` → Bypass cache.
 - **Rules → Transform Rules → Modify Response Header** (GitHub Pages ignores `_headers`):

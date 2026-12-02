@@ -320,8 +320,17 @@ write(
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
-/assets/*
+/assets/styles.css
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/app.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+
+/assets/*
+  Cache-Control: public, max-age=604800
 
 /sitemap.xml
   Cache-Control: public, max-age=3600
