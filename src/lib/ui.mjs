@@ -81,9 +81,9 @@ function header(active) {
     <nav class="nav" aria-label="Primary">${nav.map((n) => navItem(n, active)).join('')}</nav>
     <div class="head__actions">
       <a class="cart-btn" href="/inquiry-cart/" data-cart-link>
-        ${ICON.cart}<span class="cart-btn__label">Quote list</span><span class="cart-btn__count" data-cart-count data-empty="true">0</span>
+        ${ICON.cart}<span class="cart-btn__label">Quote List</span><span class="cart-btn__count" data-cart-count data-empty="true">0</span>
       </a>
-      <a class="btn btn--red btn--sm" href="/contact/">Get a quote</a>
+      <a class="btn btn--red btn--sm" href="/contact/">Get Quote</a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle><span></span></button>
     </div>
   </div>
@@ -98,7 +98,7 @@ function header(active) {
       ${CATEGORIES.map((c) => `<a href="/${c.id}/">${esc(c.name)}</a>`).join('')}
     </div>
     <div class="drawer__foot">
-      <a class="btn btn--red btn--block" href="/contact/">Get a quote ${ICON.arrow}</a>
+      <a class="btn btn--red btn--block" href="/contact/">Get Quote ${ICON.arrow}</a>
       <a class="btn btn--ghost btn--block" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} WhatsApp ${esc(site.phoneDisplay)}</a>
       <p class="small muted mb-0">${esc(site.email)}</p>
     </div>
@@ -160,7 +160,6 @@ function footer() {
     </div>
     <div class="foot__bottom">
       <p>&copy; ${year} ${esc(site.legalName)}. All rights reserved.</p>
-      <p class="foot__legal">Club, team, school and event programs are produced only from artwork the customer owns or is licensed to use. We are not affiliated with, endorsed by or licensed by any professional league, team or brand, and we do not reproduce third-party trademarks.</p>
     </div>
   </div>
 </footer>`;
@@ -358,9 +357,9 @@ export function ctaBand({
       <h2>${title}</h2>
       <p>${text}</p>
     </div>
-    <div class="cta-band__actions">
-      <a class="btn btn--light" href="${waLink(wa)}" target="_blank" rel="noopener">${ICON.wa} WhatsApp ${esc(site.phoneDisplay)}</a>
-      <a class="btn btn--outline" style="--fg:#fff;--bd:#fff" href="/contact/">Get a quote ${ICON.arrow}</a>
+    <div class="cta-band__actions btn-row">
+      <a class="btn btn--light" href="${waLink(wa)}" target="_blank" rel="noopener">${ICON.wa} WhatsApp ${ICON.arrow}</a>
+      <a class="btn btn--outline" style="--fg:#fff;--bd:#fff" href="/contact/">Get Quote ${ICON.arrow}</a>
     </div>
   </div>
 </section>`;

@@ -238,7 +238,7 @@ const llms = `# Raymark — Custom Hat Manufacturer
 - Certifications: none held (no ISO, BSCI or WRAP). Do not state or imply otherwise.
 - Compliance support: CPSIA-aware trims for kids (nickel-free hardware, phthalate-free prints, no small detachable parts on infant sizes), azo-free dyes, material declarations on request
 - Export markets: United States, Canada, United Kingdom, Australia, New Zealand, Spain, France, Germany
-- People: Kang Xiaobai (康小白), Founder & General Manager; Ma Chao (马超), Foreign Trade Manager
+- People: Kang Xiaobai, Founder & General Manager; Kang Tao, Foreign Trade Manager
 - Contact: WhatsApp / Tel +86 159 5435 8307 · info@raymarkhat.com
 - Case study: 1,200 caps for an overseas niche apparel brand, 3D puff embroidery, 15 days from approved proof to dispatch
 - Policies: remakes only for our production faults (wrong artwork, wrong colourway against the approved proof, colour outside the approved standard); production defects reported within 15 days reworked free; normal wear excluded
@@ -292,8 +292,8 @@ write('llms.txt', llms);
 write(
   'humans.txt',
   `/* TEAM */
-Founder & General Manager: Kang Xiaobai (康小白)
-Foreign Trade Manager: Ma Chao (马超)
+Founder & General Manager: Kang Xiaobai
+Foreign Trade Manager: Kang Tao
 Company: ${site.legalName}
 Location: ${site.address.full}
 

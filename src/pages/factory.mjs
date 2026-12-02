@@ -9,7 +9,7 @@ export function aboutPage() {
   const faqs = [
     { q: 'When was Raymark founded?', a: `${site.founded}, in Heze, Shandong, China. The workshop has grown to 420 m² with 18 staff, four Tajima TMCR-V12 embroidery machines and 12 sewing machines.` },
     { q: 'How big is the factory?', a: '420 m², 18 staff: a 3-person sample team, 3 cutting, 3 embroidery, 5 sewing and 3 QC. Monthly capacity is 25,000 caps, peaking at 40,000.' },
-    { q: 'Who will I deal with?', a: `Kang Xiaobai (康小白) is founder and general manager; Ma Chao (马超) is the foreign trade manager who handles quotes, samples and production updates. You can reach either through ${site.email} or WhatsApp ${site.phoneDisplay}.` },
+    { q: 'Who will I deal with?', a: `Kang Xiaobai is founder and general manager; Kang Tao is the foreign trade manager who handles quotes, samples and production updates. You can reach either through ${site.email} or WhatsApp ${site.phoneDisplay}.` },
     { q: 'Which markets do you export to?', a: 'The United States, Canada, the United Kingdom, Australia, New Zealand, Spain, France and Germany, with regular shipments to the Netherlands and Ireland.' },
     { q: 'Can I visit the factory?', a: 'Yes. Heze is about 2 hours by high-speed rail from Jinan and 3.5 hours from Shanghai. Tell us a date and we will arrange a line walk-through and a sample review.' },
   ];
@@ -47,7 +47,7 @@ export function aboutPage() {
         <div class="spec-list">
           ${site.people
             .map(
-              (p) => `<div><dt>${esc(p.name)} · ${esc(p.role)}</dt><dd>${esc(p.nameCn)}</dd></div>`
+              (p) => `<div><dt>${esc(p.name)}</dt><dd>${esc(p.role)}</dd></div>`
             )
             .join('')}
           <div><dt>Sample team</dt><dd>3 people, patterns and pre-production samples</dd></div>
@@ -58,7 +58,7 @@ export function aboutPage() {
         </div>
         <div class="callout callout--tip mt-3">
           <strong>Who answers the email</strong>
-          <p class="small mb-0">Ma Chao handles quotes, sampling and production updates — usually within 12 working hours, seven days a week. ${esc(site.hours)}.</p>
+          <p class="small mb-0">Kang Tao handles quotes, sampling and production updates — usually within 12 working hours, seven days a week. ${esc(site.hours)}.</p>
         </div>
       </div>
     </div>

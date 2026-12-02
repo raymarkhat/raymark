@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 
 const CHROME =
   process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const [, , url, out, widthArg = '1440', mobileArg = '0', fullArg = '1', evalArg = ''] = process.argv;
+const [, , url, out, widthArg = '1440', mobileArg = '0', fullArg = '1', evalArg = '', clipYArg = '0'] = process.argv;
 const width = parseInt(widthArg, 10);
 const mobile = mobileArg === '1';
 const full = fullArg === '1';
@@ -129,10 +129,11 @@ try {
   const content = metrics.cssContentSize || metrics.contentSize;
   const docHeight = full ? Math.min(Math.ceil(content.height), 12000) : height;
 
+  const clipY = parseInt(clipYArg, 10) || 0;
   const shot = await send('Page.captureScreenshot', {
     format: 'png',
     captureBeyondViewport: full,
-    clip: { x: 0, y: 0, width, height: docHeight, scale: 1 },
+    clip: { x: 0, y: clipY, width, height: docHeight, scale: 1 },
   });
 
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });

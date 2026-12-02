@@ -22,7 +22,7 @@ export function categoryPage(c) {
       <h1>${esc(c.h1)}</h1>
       <p class="lede" style="margin-top:16px">${esc(c.answer)}</p>
       <div class="hero__ctas" style="margin:24px 0 26px">
-        <a class="btn btn--red" href="/contact/">Get a quote ${ICON.arrow}</a>
+        <a class="btn btn--red" href="/contact/">Get Quote ${ICON.arrow}</a>
         <a class="btn btn--ghost" href="${waLink(`Hi Raymark, I'd like a quote for ${c.name.toLowerCase()}.`)}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a>
       </div>
       <div class="hero__stats">

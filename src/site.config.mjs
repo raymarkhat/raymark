@@ -30,8 +30,8 @@ export const site = {
   hours: 'Mon–Sat, 09:00–21:00 China Standard Time (UTC+8)',
   replyTime: 'Replies within 12 working hours, 7 days a week',
   people: [
-    { name: 'Kang Xiaobai', nameCn: '康小白', role: 'Founder & General Manager' },
-    { name: 'Ma Chao', nameCn: '马超', role: 'Foreign Trade Manager' },
+    { name: 'Kang Xiaobai', role: 'Founder & General Manager' },
+    { name: 'Kang Tao', role: 'Foreign Trade Manager' },
   ],
   factory: {
     areaSqm: 420,

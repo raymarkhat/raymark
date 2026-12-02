@@ -92,9 +92,9 @@ export function contactPage() {
     <span class="eyebrow">Contact</span>
     <h1>Tell us what you need.<br />Quote in one working day.</h1>
     <p class="lede" style="margin-top:16px">Send artwork, quantity and a deadline and you get a priced quote with a digital proof — no account, no card, no obligation. WhatsApp is fastest; email is fine too.</p>
-    <div class="hero__ctas" style="margin-top:24px">
-      <a class="btn btn--red" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} WhatsApp ${esc(site.phoneDisplay)}</a>
-      <a class="btn btn--ghost" href="${mailLink('Custom cap inquiry')}">${ICON.mail} ${esc(site.email)}</a>
+    <div class="hero__ctas btn-row" style="margin-top:24px">
+      <a class="btn btn--red" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} <span class="only-desktop">WhatsApp ${esc(site.phoneDisplay)}</span><span class="only-mobile">WhatsApp</span></a>
+      <a class="btn btn--ghost" href="${mailLink('Custom cap inquiry')}">${ICON.mail} <span class="only-desktop">${esc(site.email)}</span><span class="only-mobile">E-Mail</span></a>
     </div>
   </div>
 </section>
@@ -136,9 +136,9 @@ export function contactPage() {
             <span>Style, colour, decoration, deadline</span>
             <textarea name="details" rows="4" placeholder="Classic 6-panel in navy, 3D puff front logo, 50 pcs, needed by 15 March. Vector logo attached."></textarea>
           </label>
-          <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px">
-            <button class="btn btn--red" type="submit" data-quote-wa>${ICON.wa} Send on WhatsApp</button>
-            <button class="btn btn--ghost" type="button" data-quote-mail>${ICON.mail} Send by email</button>
+          <div class="btn-row" style="grid-column:1/-1;display:flex;gap:10px">
+            <button class="btn btn--red" type="submit" data-quote-wa>${ICON.wa} <span class="only-desktop">Send on WhatsApp</span><span class="only-mobile">WhatsApp</span></button>
+            <button class="btn btn--ghost" type="button" data-quote-mail>${ICON.mail} <span class="only-desktop">Send by email</span><span class="only-mobile">E-Mail</span></button>
           </div>
           <p class="form-note" style="grid-column:1/-1">No payment, no account. We reply within 12 working hours with a price, a proof time and a freight estimate.</p>
         </form>
@@ -158,7 +158,7 @@ export function contactPage() {
         <div class="aside-card">
           <h3>Who you will talk to</h3>
           <ul>
-            ${site.people.map((p) => `<li><strong>${esc(p.name)}</strong> (${esc(p.nameCn)}) — ${esc(p.role)}</li>`).join('')}
+            ${site.people.map((p) => `<li><strong>${esc(p.name)}</strong> — ${esc(p.role)}</li>`).join('')}
           </ul>
         </div>
         <div class="aside-card">
@@ -193,7 +193,7 @@ export function contactPage() {
   </div>
 </section>
 
-${ctaBand({ title: 'Prefer to just talk?', text: 'WhatsApp is answered by Ma Chao, our foreign trade manager, between 09:00 and 21:00 China time, seven days a week.' })}
+${ctaBand({ title: 'Prefer to just talk?', text: 'WhatsApp is answered by Kang Tao, our foreign trade manager, between 09:00 and 21:00 China time, seven days a week.' })}
 `;
 
   return page({
@@ -212,11 +212,11 @@ ${ctaBand({ title: 'Prefer to just talk?', text: 'WhatsApp is answered by Ma Cha
 
 export function cartPage() {
   const body = `
-<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Quote list' }])}</div>
+<div class="wrap" style="padding-top:22px">${crumbs([{ label: 'Home', href: '/' }, { label: 'Quote List' }])}</div>
 
 <section class="section--tight" style="padding-top:10px">
   <div class="wrap">
-    <span class="eyebrow">Quote list</span>
+    <span class="eyebrow">Quote List</span>
     <h1 style="margin:12px 0 14px">Your inquiry list.</h1>
     <p class="lede">Add caps anywhere on the site, set quantities here, then send the whole list in one message. There is no checkout and no payment — we reply with a priced quote and a proof.</p>
   </div>
@@ -242,10 +242,10 @@ export function cartPage() {
         <label for="need-by">Needed by (optional)</label>
         <input id="need-by" type="text" placeholder="15 March" />
       </div>
-      <div class="summary__actions" style="margin-top:18px">
-        <a class="btn btn--red btn--block" data-cart-wa href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} Send on WhatsApp</a>
-        <a class="btn btn--ghost btn--block mt-1" data-cart-mail href="${mailLink('Custom cap inquiry')}">${ICON.mail} Send by email</a>
-        <button class="btn btn--outline btn--block mt-1" type="button" data-cart-copy>Copy the summary</button>
+      <div class="summary__actions btn-row" style="margin-top:18px">
+        <a class="btn btn--red btn--block" data-cart-wa href="${waLink()}" target="_blank" rel="noopener">${ICON.wa} <span class="only-desktop">Send on WhatsApp</span><span class="only-mobile">WhatsApp</span></a>
+        <a class="btn btn--ghost btn--block" data-cart-mail href="${mailLink('Custom cap inquiry')}">${ICON.mail} <span class="only-desktop">Send by email</span><span class="only-mobile">E-Mail</span></a>
+        <button class="btn btn--outline btn--block" type="button" data-cart-copy>Copy the summary</button>
       </div>
       <p class="small muted mt-2 mb-0">The message includes style, colour, size, quantity and an indicative total. We confirm the real price against your artwork.</p>
     </aside>
@@ -275,7 +275,7 @@ ${ctaBand({ title: 'Not sure which build you need?', text: 'Tell us the use case
     active: '',
     body,
     noindex: true,
-    jsonLd: [breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Quote list', href: '/inquiry-cart/' }])],
+    jsonLd: [breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Quote List', href: '/inquiry-cart/' }])],
   });
 }
 
