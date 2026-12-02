@@ -1,7 +1,7 @@
 import { site, tiersFor, money } from '../site.config.mjs';
 import {
   page, esc, crumbs, productCard, ctaBand, dataTable, faqBlock, ICON, capImg, notice, specList, tierTable,
-  site as s2, waLink,
+  site as s2, waLink, mailLink,
 } from '../lib/ui.mjs';
 import { productSchema, breadcrumbSchema, faqSchema } from '../lib/seo.mjs';
 import { productBySlug, productByPath, CATEGORIES, PAGES, COLORS } from '../data/index.mjs';
@@ -116,13 +116,16 @@ export function productPage(p) {
             <input type="number" value="10" min="10" step="1" inputmode="numeric" aria-label="Quantity" data-qty-input />
             <button type="button" data-qty="1" aria-label="Increase quantity">+</button>
           </div>
+          <button class="btn btn--red buybox__add" type="button" data-add>
+            Add to quote list ${ICON.cart}
+          </button>
           <div class="buybox__total"><b data-total>$${money(p.base * 1.25 * 10)}</b><span data-unit>$${first.price} / pc</span></div>
         </div>
-        <button class="btn btn--red btn--block mt-2" type="button" data-add>
-          Add to quote list ${ICON.cart}
-        </button>
-        <div class="flex mt-2" style="justify-content:space-between">
-          <a class="link-arrow" href="${waLink(quoteText)}" target="_blank" rel="noopener" style="font-size:.82rem">${ICON.wa} Ask on WhatsApp</a>
+        <div class="buybox__actions">
+          <a class="btn btn--ghost" data-product-wa href="${waLink(quoteText)}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a>
+          <a class="btn btn--ghost" data-product-mail href="${mailLink(`Quote: ${p.name}`, quoteText)}">${ICON.mail} E-Mail</a>
+        </div>
+        <div class="mt-2">
           <a class="link-arrow" href="/pricing/" style="font-size:.82rem">Full price list</a>
         </div>
         <p class="form-note mt-2 mb-0">No payment online. Adding caps builds a quote list you can send by WhatsApp or email — we reply with a priced quote and a proof.</p>

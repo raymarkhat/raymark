@@ -1242,3 +1242,30 @@ input[type="range"] { accent-color: var(--red); height: 6px; }
 @media (max-width: 420px) {
   .summary__actions--quad .btn { font-size: .8rem; gap: 5px; padding-inline: 6px; }
 }
+
+/* ---------- product buybox: add-to-list inside the quantity row ---------- */
+.buybox__add {
+  flex: 1 1 190px;
+  min-width: 168px;
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+.buybox__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.buybox__actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 10px;
+  font-size: .86rem;
+  gap: 8px;
+}
+.buybox__actions .btn svg { flex: none; }
+@media (max-width: 520px) {
+  .buybox__row { gap: 10px; }
+  .buybox__add { flex: 1 1 100%; order: 3; }
+  .buybox__total { order: 2; }
+  .buybox__actions .btn { font-size: .84rem; }
+}

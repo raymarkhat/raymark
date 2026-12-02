@@ -205,12 +205,16 @@
     var unitEl = $('[data-unit]', buybox);
     var colorEl = $('[data-color-name]');
     var sizeEl = $('[data-size-name]');
+    var waBtn = $('[data-product-wa]');
+    var mailBtn = $('[data-product-mail]');
     var state = { color: '', size: '' };
 
     var firstColor = $('[data-opt-color] .swatch');
     if (firstColor) state.color = firstColor.getAttribute('data-color');
     var firstSize = $('[data-opt-size] .size');
     if (firstSize) state.size = firstSize.getAttribute('data-size');
+    if (colorEl && state.color) colorEl.textContent = state.color;
+    if (sizeEl && state.size) sizeEl.textContent = state.size;
 
     function sync() {
       var qty = Math.max(10, parseInt(qtyInput.value, 10) || 10);
@@ -222,6 +226,27 @@
         if (t === qty || (qty >= 1000 && t === 1000)) row.setAttribute('data-active', 'true');
         else row.removeAttribute('data-active');
       });
+      syncLinks();
+    }
+
+    function productMessage() {
+      var qty = Math.max(10, parseInt(qtyInput.value, 10) || 10);
+      var unit = unitFor(base, qty);
+      var canon = (document.querySelector('link[rel="canonical"]') || {}).href || '';
+      return (
+        'Hi Raymark, I am interested in the ' + name + '.\n' +
+        'Colour: ' + (state.color || '—') + ' · Size: ' + (state.size || '—') + ' · Qty: ' + qty + ' pcs\n' +
+        'Indicative price: ' + money(unit) + ' / pc = ' + money(unit * qty) + '\n' +
+        (canon ? 'Page: ' + canon : '')
+      );
+    }
+
+    function syncLinks() {
+      var text = productMessage();
+      if (waBtn) waBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+      if (mailBtn)
+        mailBtn.href =
+          'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote: ' + name) + '&body=' + encodeURIComponent(text);
     }
 
     function wireQty(btn) {
@@ -246,6 +271,7 @@
         });
         state.color = btn.getAttribute('data-color');
         if (colorEl) colorEl.textContent = state.color;
+        sync();
       });
     });
     $$('[data-opt-size] .size').forEach(function (btn) {
@@ -255,11 +281,13 @@
         });
         state.size = btn.getAttribute('data-size');
         if (sizeEl) sizeEl.textContent = state.size;
+        sync();
       });
     });
 
     var addBtn = $('[data-add]', buybox);
     if (addBtn) {
+      var addDefaultHTML = addBtn.innerHTML;
       addBtn.addEventListener('click', function () {
         var qty = Math.max(10, parseInt(qtyInput.value, 10) || 10);
         var list = read();
@@ -284,7 +312,7 @@
         toast(name + ' added to your quote list');
         addBtn.textContent = 'Added — view quote list';
         setTimeout(function () {
-          addBtn.innerHTML = 'Add to quote list';
+          addBtn.innerHTML = addDefaultHTML;
         }, 2200);
       });
     }

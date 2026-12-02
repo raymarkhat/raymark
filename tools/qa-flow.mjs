@@ -122,6 +122,11 @@ try {
   const badge = await evalJs(`document.querySelector('[data-cart-count]').textContent`);
   check('header count updates', badge === '100', badge);
 
+  const waHref = await evalJs(`decodeURIComponent(document.querySelector('[data-product-wa]').href)`);
+  check('product WhatsApp link follows the selection', waHref.includes('Navy') && waHref.includes('100 pcs'), waHref.slice(0, 110));
+  const mailHref = await evalJs(`decodeURIComponent(document.querySelector('[data-product-mail]').href)`);
+  check('product e-mail link follows the selection', mailHref.startsWith('mailto:info@raymarkhat.com') && mailHref.includes('Navy'), mailHref.slice(0, 110));
+
   // --- 2. cart page: row, totals, WhatsApp prefill ------------------------
   await goto('/inquiry-cart/');
   const rows = await evalJs(`document.querySelectorAll('.cart-row').length`);
